@@ -5,6 +5,10 @@ import java.math.BigDecimal;
 public abstract class Component {
     private int quantity;
 
+    public Component (int quantity) {
+        this.quantity = quantity;
+    }
+
     public abstract BigDecimal getPrice();
 
     public int getQuantity() {

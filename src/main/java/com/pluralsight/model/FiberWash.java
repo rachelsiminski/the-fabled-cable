@@ -12,12 +12,11 @@ public class FiberWash extends Component {
     private boolean isSample;
     public static final List<String> SCENTS = List.of("Yuzu and Pine", "Peppermint", "Teakwood", "Lavender", "Eucalyptus", "Unscented");
 
-    public FiberWash(String fiberWashSize, String scent, BigDecimal price, int quantity, boolean isSample) {
+    public FiberWash(int quantity, String fiberWashSize, String scent, boolean isSample) {
+        super(quantity);
         this.fiberWashSize = fiberWashSize;
         this.scent = scent;
-        this.quantity = quantity;
         this.isSample = isSample;
-        this.price = price;
     }
 
     public boolean isSample() {
@@ -26,16 +25,6 @@ public class FiberWash extends Component {
 
     public void setSample(boolean sample) {
         isSample = sample;
-    }
-
-    @Override
-    public int getQuantity() {
-        return quantity;
-    }
-
-    @Override
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
     }
 
     public String getScent() {
