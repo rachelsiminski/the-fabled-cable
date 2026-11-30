@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Kit {
-    private List<Component> componentsList;
-    private List<Component> accessoryList;
+    private List<java.lang.Object> componentsList;
+    private List<Object> accessoryList;
     private String kitSize;
     private String pattern;
     private String fiber;
@@ -26,19 +26,19 @@ public class Kit {
         this.isCaked = isCaked;
     }
 
-    public List<Component> getComponentsList() {
+    public List<Object> getComponentsList() {
         return componentsList;
     }
 
-    public void setComponentsList(List<Component> componentsList) {
+    public void setComponentsList(List<Object> componentsList) {
         this.componentsList = componentsList;
     }
 
-    public List<Component> getAccessoryList() {
+    public List<Object> getAccessoryList() {
         return accessoryList;
     }
 
-    public void setAccessoryList(List<Component> accessoryList) {
+    public void setAccessoryList(List<Object> accessoryList) {
         this.accessoryList = accessoryList;
     }
 
@@ -99,11 +99,11 @@ public class Kit {
         return null;
     }
 
-    public void addComponent(Component component) {
-        componentsList.add(component);
+    public void addComponent(Object object) {
+        componentsList.add(object);
     }
 
-    public void addAccessory(Component component) {
-        accessoryList.add(component);
+    public void addAccessory(Object object) {
+        accessoryList.add(object);
     }
 }
