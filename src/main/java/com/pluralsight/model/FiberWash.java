@@ -1,7 +1,7 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
+import java.math.RoundingMode;
 import java.util.List;
 
 public class FiberWash {
@@ -36,14 +36,6 @@ public class FiberWash {
         this.amount = amount;
     }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
     public String getScent() {
         return scent;
     }
@@ -58,5 +50,26 @@ public class FiberWash {
 
     public void setFiberWashSize(String fiberWashSize) {
         this.fiberWashSize = fiberWashSize;
+    }
+
+    public BigDecimal getPrice() {
+        return calculatePrice();
+    }
+
+    private BigDecimal calculatePrice() {
+        BigDecimal price;
+        if (getFiberWashSize().equalsIgnoreCase("small")) {
+            price = new BigDecimal("5.00").setScale(2, RoundingMode.HALF_UP);
+        } else if (getFiberWashSize().equalsIgnoreCase("medium")) {
+            price = new BigDecimal("8.00").setScale(2, RoundingMode.HALF_UP);
+        } else if (getFiberWashSize().equalsIgnoreCase("large")) {
+            price = new BigDecimal("11.00").setScale(2, RoundingMode.HALF_UP);
+        } else if (getFiberWashSize().equalsIgnoreCase("sample") || isSample()) {
+            price = BigDecimal.ZERO;
+        } else {
+            price = BigDecimal.ZERO;
+            // Error Message?
+        }
+        return price;
     }
 }
