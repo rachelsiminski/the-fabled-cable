@@ -2,6 +2,7 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Kit {
     private List<Component> componentsList;

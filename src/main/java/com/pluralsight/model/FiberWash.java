@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-public class FiberWash {
+public class FiberWash extends Component {
     private String fiberWashSize;
     private String scent;
     private BigDecimal price;
@@ -12,12 +12,12 @@ public class FiberWash {
     private boolean isSample;
     public static final List<String> SCENTS = List.of("Yuzu and Pine", "Peppermint", "Teakwood", "Lavender", "Eucalyptus", "Unscented");
 
-    public FiberWash(String fiberWashSize, String scent, int quantity, boolean isSample) {
+    public FiberWash(String fiberWashSize, String scent, BigDecimal price, int quantity, boolean isSample) {
         this.fiberWashSize = fiberWashSize;
         this.scent = scent;
-        this.price = getPrice();
         this.quantity = quantity;
         this.isSample = isSample;
+        this.price = price;
     }
 
     public boolean isSample() {
@@ -28,10 +28,12 @@ public class FiberWash {
         isSample = sample;
     }
 
+    @Override
     public int getQuantity() {
         return quantity;
     }
 
+    @Override
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
@@ -52,6 +54,7 @@ public class FiberWash {
         this.fiberWashSize = fiberWashSize;
     }
 
+    @Override
     public BigDecimal getPrice() {
         return calculatePrice();
     }
