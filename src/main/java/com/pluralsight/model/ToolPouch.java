@@ -1,9 +1,10 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class ToolPouch {
-    private final BigDecimal PRICE = new BigDecimal("7.00");
+    private static final BigDecimal PRICE = new BigDecimal("7.00");
 
     private String craft;
     private int quantity;
@@ -26,10 +27,18 @@ public class ToolPouch {
     }
 
     public void setQuantity(int quantity) {
-        this.quantity = quantity;
+        if (quantity < 1) {
+            // TODO #2: error message
+        } else {
+            this.quantity = quantity;
+        }
     }
 
     public BigDecimal getPrice() {
         return PRICE;
+    }
+
+    public BigDecimal getTotal() {
+        return getPrice().multiply(new BigDecimal(getQuantity())).setScale(2, RoundingMode.HALF_UP);
     }
 }
