@@ -1,0 +1,95 @@
+package com.pluralsight.model;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+
+public class Kit {
+    private List<Component> componentsList;
+    private List<Accessory> accesoryList;
+    private String kitSize;
+    private String pattern;
+    private String fiber;
+    private String color;
+    private String texture;
+    private BigDecimal price;
+    private boolean isCaked;
+
+    public Kit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+        this.componentsList = new ArrayList<>();
+        this. accesoryList = new ArrayList<>();
+        this.kitSize = kitSize;
+        this.pattern = pattern;
+        this.fiber = fiber;
+        this.color = color;
+        this.texture = texture;
+        this.isCaked = isCaked;
+    }
+
+    public List<Component> getComponentsList() {
+        return componentsList;
+    }
+
+    public void setComponentsList(List<Component> componentsList) {
+        this.componentsList = componentsList;
+    }
+
+    public List<Accessory> getAccesoryList() {
+        return accesoryList;
+    }
+
+    public void setAccesoryList(List<Accessory> accesoryList) {
+        this.accesoryList = accesoryList;
+    }
+
+    public String getKitSize() {
+        return kitSize;
+    }
+
+    public void setKitSize(String kitSize) {
+        this.kitSize = kitSize;
+    }
+
+    public String getPattern() {
+        return pattern;
+    }
+
+    public void setPattern(String pattern) {
+        this.pattern = pattern;
+    }
+
+    public String getFiber() {
+        return fiber;
+    }
+
+    public void setFiber(String fiber) {
+        this.fiber = fiber;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public String getTexture() {
+        return texture;
+    }
+
+    public void setTexture(String texture) {
+        this.texture = texture;
+    }
+
+    public boolean isCaked() {
+        return isCaked;
+    }
+
+    public void setCaked(boolean caked) {
+        isCaked = caked;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+}
