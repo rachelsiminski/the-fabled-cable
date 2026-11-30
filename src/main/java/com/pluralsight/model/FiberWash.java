@@ -8,15 +8,15 @@ public class FiberWash {
     private String fiberWashSize;
     private String scent;
     private BigDecimal price;
-    private int amount;
+    private int quantity;
     private boolean isSample;
     public static final List<String> SCENTS = List.of("Yuzu and Pine", "Peppermint", "Teakwood", "Lavender", "Eucalyptus", "Unscented");
 
-    public FiberWash(String fiberWashSize, String scent, BigDecimal price, int amount, boolean isSample) {
+    public FiberWash(String fiberWashSize, String scent, int quantity, boolean isSample) {
         this.fiberWashSize = fiberWashSize;
         this.scent = scent;
-        this.price = price;
-        this.amount = amount;
+        this.price = getPrice();
+        this.quantity = quantity;
         this.isSample = isSample;
     }
 
@@ -28,12 +28,12 @@ public class FiberWash {
         isSample = sample;
     }
 
-    public int getAmount() {
-        return amount;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setAmount(int amount) {
-        this.amount = amount;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public String getScent() {
@@ -58,14 +58,14 @@ public class FiberWash {
 
     private BigDecimal calculatePrice() {
         BigDecimal price;
-        if (getFiberWashSize().equalsIgnoreCase("small")) {
+        if (getFiberWashSize().equalsIgnoreCase("sample") || isSample()) {
+            price = BigDecimal.ZERO;
+        } else if (getFiberWashSize().equalsIgnoreCase("small")) {
             price = new BigDecimal("5.00").setScale(2, RoundingMode.HALF_UP);
         } else if (getFiberWashSize().equalsIgnoreCase("medium")) {
             price = new BigDecimal("8.00").setScale(2, RoundingMode.HALF_UP);
         } else if (getFiberWashSize().equalsIgnoreCase("large")) {
             price = new BigDecimal("11.00").setScale(2, RoundingMode.HALF_UP);
-        } else if (getFiberWashSize().equalsIgnoreCase("sample") || isSample()) {
-            price = BigDecimal.ZERO;
         } else {
             price = BigDecimal.ZERO;
             // Error Message?
