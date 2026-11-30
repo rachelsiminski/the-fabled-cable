@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Kit {
     private List<Component> componentsList;
-    private List<Accessory> accesoryList;
+    private List<Accessory> accessoryList;
     private String kitSize;
     private String pattern;
     private String fiber;
@@ -16,7 +16,7 @@ public class Kit {
 
     public Kit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
         this.componentsList = new ArrayList<>();
-        this. accesoryList = new ArrayList<>();
+        this.accessoryList = new ArrayList<>();
         this.kitSize = kitSize;
         this.pattern = pattern;
         this.fiber = fiber;
@@ -33,12 +33,12 @@ public class Kit {
         this.componentsList = componentsList;
     }
 
-    public List<Accessory> getAccesoryList() {
-        return accesoryList;
+    public List<Accessory> getAccessoryList() {
+        return accessoryList;
     }
 
-    public void setAccesoryList(List<Accessory> accesoryList) {
-        this.accesoryList = accesoryList;
+    public void setAccessoryList(List<Accessory> accessoryList) {
+        this.accessoryList = accessoryList;
     }
 
     public String getKitSize() {
@@ -91,5 +91,10 @@ public class Kit {
 
     public BigDecimal getPrice() {
         return price;
+    }
+
+    private BigDecimal calculatePrice() {
+        // TODO #3: Implement calculate price method
+        return null;
     }
 }
