@@ -8,8 +8,8 @@ public class Order {
     private String customerName;
     private BigDecimal totalPrice;
 
-    public Order(List<Object> items, String customerName) {
-        this.items = items;
+    public Order(String customerName) {
+        //this.items = items;
         this.customerName = customerName;
     }
 
@@ -37,6 +37,10 @@ public class Order {
     private BigDecimal calculatePrice() {
         // TODO #5: calculatePrice should calculate the total value of the items in items list and return the sum
         return null;
+    }
+
+    public void addItem(Object item) {
+        items.add(item);
     }
 
 }

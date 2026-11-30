@@ -38,7 +38,7 @@ public class ToolPouch {
         return PRICE;
     }
 
-    public BigDecimal getTotal() {
-        return getPrice().multiply(new BigDecimal(getQuantity())).setScale(2, RoundingMode.HALF_UP);
-    }
+//    public BigDecimal getTotal() {
+//        return getPrice().multiply(new BigDecimal(getQuantity())).setScale(2, RoundingMode.HALF_UP);
+//    }
 }
