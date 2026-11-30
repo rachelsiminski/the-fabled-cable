@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Kit {
     private List<Component> componentsList;
-    private List<Accessory> accessoryList;
+    private List<Component> accessoryList;
     private String kitSize;
     private String pattern;
     private String fiber;
@@ -34,11 +34,11 @@ public class Kit {
         this.componentsList = componentsList;
     }
 
-    public List<Accessory> getAccessoryList() {
+    public List<Component> getAccessoryList() {
         return accessoryList;
     }
 
-    public void setAccessoryList(List<Accessory> accessoryList) {
+    public void setAccessoryList(List<Component> accessoryList) {
         this.accessoryList = accessoryList;
     }
 
@@ -97,5 +97,13 @@ public class Kit {
     private BigDecimal calculatePrice() {
         // TODO #3: Implement calculate price method
         return null;
+    }
+
+    public void addComponent(Component component) {
+        componentsList.add(component);
+    }
+
+    public void addAccessory(Component component) {
+        accessoryList.add(component);
     }
 }
