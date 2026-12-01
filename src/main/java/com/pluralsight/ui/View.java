@@ -64,4 +64,10 @@ public class View {
                 
                 - """);
     }
+
+    public void displayExitMessage(String message) {
+        System.out.println(message);
+    }
+
+
 }
