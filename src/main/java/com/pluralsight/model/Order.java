@@ -1,15 +1,17 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
     private List<Object> items;
+    private Kit kit;
     private String customerName;
     private BigDecimal totalPrice;
 
     public Order(String customerName) {
-        //this.items = items;
+        items = new ArrayList<>();
         this.customerName = customerName;
     }
 
@@ -29,14 +31,32 @@ public class Order {
         this.customerName = customerName;
     }
 
+    public Kit getKit() {
+        return kit;
+    }
+
+    public void createKit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+        this.kit = new Kit(kitSize, pattern, fiber, color, texture, isCaked);
+    }
+
     public BigDecimal getTotalPrice() {
-        // TODO #4: getTotalPrice should return calculatePrice()
-        return totalPrice;
+        return calculatePrice();
     }
 
     private BigDecimal calculatePrice() {
         // TODO #5: calculatePrice should calculate the total value of the items in items list and return the sum
-        return null;
+        BigDecimal totalPrice = BigDecimal.ZERO;
+        for (Object item : items) {
+            if (item instanceof Component) {
+                totalPrice = totalPrice.add(((Component) item).getPrice());
+            }
+            if (item instanceof List<?>) {
+//                for (Component component : getKit().getComponentsList()) {
+//                    totalPrice = totalPrice.add(component.getPrice());
+//                }
+            }
+        }
+        return totalPrice;
     }
 
     public void addItem(Object item) {
