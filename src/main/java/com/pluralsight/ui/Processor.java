@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.model.Kit;
 import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
@@ -87,5 +88,8 @@ public class Processor {
                 - """);
         // TODO: Need texture list because user can select the color for each yarn
     }
-    // String texture
+
+    public static Kit processBuildKit() {
+        return new Kit(processKitSize(), processPattern(), processFiber(), processColor(), processTexture(), processIsCaked());
+    }
 }

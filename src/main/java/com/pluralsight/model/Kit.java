@@ -57,7 +57,7 @@ public class Kit {
     }
 
     public void setPattern(String pattern) {
-        this.pattern = pattern;
+        this.pattern = Processor.processPattern();
     }
 
     public String getFiber() {
@@ -65,7 +65,7 @@ public class Kit {
     }
 
     public void setFiber(String fiber) {
-        this.fiber = fiber;
+        this.fiber = Processor.processFiber();
     }
 
     public String getColor() {
@@ -73,7 +73,7 @@ public class Kit {
     }
 
     public void setColor(String color) {
-        this.color = color;
+        this.color = Processor.processColor();
     }
 
     public String getTexture() {
@@ -81,7 +81,7 @@ public class Kit {
     }
 
     public void setTexture(String texture) {
-        this.texture = texture;
+        this.texture = Processor.processTexture();
     }
 
     public boolean isCaked() {
@@ -89,7 +89,7 @@ public class Kit {
     }
 
     public void setCaked(boolean caked) {
-        isCaked = caked;
+        isCaked = Processor.processIsCaked();
     }
 
     public BigDecimal getPrice() {
