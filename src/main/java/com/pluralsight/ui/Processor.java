@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.model.Component;
 import com.pluralsight.model.Kit;
 import com.pluralsight.model.Pattern;
 
@@ -17,6 +18,8 @@ public class Processor {
             "Red", "Orange", "Blue", "Green", "Pink", "Variegated");
     private static final List<String> TEXTURE_LIST = List.of("Tweed", "Heather",
             "Metallic Strand", "Roving", "Hand-Spun", "Sequin");
+    private static final List<String> ACCESSORY_LIST = List.of("Knitting needles", "Crochet hook",
+            "Stitch markers", "Measuring tape", "Needle caps", "Buttons");
 
     public static List<Pattern> getPatternsList() {
         return PATTERN_LIST;
@@ -88,6 +91,11 @@ public class Processor {
                 
                 - """);
         // TODO: Need texture list because user can select the color for each yarn
+    }
+
+    public static List<Component> processAccessories() {
+        View.displayMessageToUser("~~ Accessories ~~");
+        View.displayStringListAsTable();
     }
 
     public static Kit processBuildKit() {
