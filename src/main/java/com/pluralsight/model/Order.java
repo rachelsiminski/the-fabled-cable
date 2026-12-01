@@ -35,9 +35,9 @@ public class Order {
         return kit;
     }
 
-    public void createKit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
-        this.kit = new Kit(kitSize, pattern, fiber, color, texture, isCaked);
-    }
+//    public void createKit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+//        this.kit = new Kit(kitSize, pattern, fiber, color, texture, isCaked);
+//    }
 
     public BigDecimal getTotalPrice() {
         return calculatePrice();

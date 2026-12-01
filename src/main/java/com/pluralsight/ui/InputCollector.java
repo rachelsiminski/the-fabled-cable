@@ -17,6 +17,7 @@ public class InputCollector {
     }
 
     public static String promptForString(String prompt) {
+        View.displayMessageToUser(prompt);
         String userInput = scanner.nextLine().trim();
         validateStringInput(userInput);
         return userInput;
@@ -42,7 +43,8 @@ public class InputCollector {
         return switch (userInput.toLowerCase()) {
             case "y" -> true;
             case "n" -> false;
-            // default -> View.displayMessageToUser("Invalid selection, please enter 'y' to have your yarn caked or 'n' to skip.");
+            //default -> View.displayMessageToUser("Invalid selection, please enter 'y' to have your yarn caked or 'n' to skip.");
+            default -> throw new IllegalStateException("Unexpected value: " + userInput.toLowerCase());
         };
     }
 }
