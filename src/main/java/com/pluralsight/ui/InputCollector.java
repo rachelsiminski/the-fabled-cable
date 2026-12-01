@@ -3,24 +3,29 @@ package com.pluralsight.ui;
 import java.util.Scanner;
 
 public class InputCollector {
-    private final Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
 
-    public void pressEnterToContinue() {
-        System.out.println();
-        System.out.println("Press enter to return to the menu...");
+    public static void pressEnterToContinue() {
+        View.displayMessageToUser("\nPress enter to return to the menu...");
         scanner.nextLine();
     }
 
-    public String promptForString(String prompt) {
+    public static String promptForString() {
         String userInput = scanner.nextLine().trim();
         validateStringInput(userInput);
         return userInput;
     }
 
-    private String validateStringInput(String input) {
+    public static String promptForString(String prompt) {
+        String userInput = scanner.nextLine().trim();
+        validateStringInput(userInput);
+        return userInput;
+    }
+
+    private static String validateStringInput(String input) {
         while (true) {
            if (input.isEmpty()) {
-                //view.displayMessageToUser("Your input wasn't recorded. Please try again!");
+                View.displayMessageToUser("Your input wasn't recorded. Please try again!");
                 continue;
             }
 //            if (input.contains("|")) {
@@ -29,5 +34,6 @@ public class InputCollector {
 //            }
             return input;
         }
+        // TODO: Try/Catch?
     }
 }

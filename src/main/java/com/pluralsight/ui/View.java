@@ -1,8 +1,8 @@
 package com.pluralsight.ui;
 
-public abstract class View {
+public class View {
 
-    public void displayBanner() {
+    public static void displayBanner() {
         System.out.println("""
                 ,---------. .---.  .---.     .-''-.           ________    ____     _______     .---.       .-''-.   ______                 _______      ____     _______     .---.       .-''-.  \s
                 \\          \\|   |  |_ _|   .'_ _   \\         |        | .'  __ `. \\  ____  \\   | ,_|     .'_ _   \\ |    _ `''.            /   __  \\   .'  __ `. \\  ____  \\   | ,_|     .'_ _   \\ \s
@@ -16,7 +16,7 @@ public abstract class View {
                 """);
     }
 
-    public void displayHomeScreen() {
+    public static void displayHomeScreen() {
         displayBanner();
         System.out.println("""
                 ~~~~ Welcome to The Fabled Cable ~~~~
@@ -31,7 +31,7 @@ public abstract class View {
                 - """);
     }
 
-    public void displayOrderScreen() {
+    public static void displayOrderScreen() {
         System.out.println("""
                 
                 ~~ New Order ~~
@@ -46,7 +46,7 @@ public abstract class View {
                 - """);
     }
 
-    public void displayKitBuildingScreen() {
+    public static void displayKitBuildingScreen() {
         System.out.println("""
                 
                 ~~ Kit Builder ~~
@@ -65,7 +65,7 @@ public abstract class View {
                 - """);
     }
 
-    public void displayMessageToUser(String message) {
+    public static void displayMessageToUser(String message) {
         System.out.println(message);
     }
 }
