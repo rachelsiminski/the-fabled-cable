@@ -48,5 +48,23 @@ public class Processor {
                 - """);
         return pattern;
     }
-    // String pattern, String fiber, String color, String texture, boolean isCaked
+
+    public static String processFiber() {
+        return InputCollector.promptForString("""
+                
+                ~ Which fiber would you like? ~
+                
+                - """);
+    }
+
+    public static boolean processIsCaked() {
+        return InputCollector.promptForCake("""
+                
+                ~ Would you like to have your yarn wound into a cake? ~
+                
+                Please enter 'y' for yes, or 'n' for no.
+                
+                - """);
+    }
+    // String color, String texture
 }

@@ -36,4 +36,13 @@ public class InputCollector {
         }
         // TODO: Try/Catch?
     }
+
+    public static boolean promptForCake(String prompt) {
+        String userInput = promptForString(prompt);
+        return switch (userInput.toLowerCase()) {
+            case "y" -> true;
+            case "n" -> false;
+            // default -> View.displayMessageToUser("Invalid selection, please enter 'y' to have your yarn caked or 'n' to skip.");
+        };
+    }
 }
