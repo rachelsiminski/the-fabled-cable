@@ -1,6 +1,23 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.model.Pattern;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Processor {
+
+    public static void initializePatternsList() {
+        // TODO: Patterns list should be file?
+        List<Pattern> patterns = new ArrayList<>();
+        patterns.add(new Pattern("Hat", "Small"));
+        patterns.add(new Pattern("Scarf", "Small"));
+        patterns.add(new Pattern("Amigurumi", "Medium"));
+        patterns.add(new Pattern("Rug", "Medium"));
+        patterns.add(new Pattern("Blanket", "Large"));
+        patterns.add(new Pattern("Sweater", "Large"));
+    }
+
     public static String processKitSize() {
         return InputCollector.promptForString("""
                 ~ Which kit size would you like? ~

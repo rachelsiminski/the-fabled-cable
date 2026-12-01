@@ -8,12 +8,10 @@ public class FiberWash extends Component {
     private String fiberWashSize;
     private String scent;
     private BigDecimal price;
-    private int quantity;
     private boolean isSample;
     public static final List<String> SCENTS = List.of("Yuzu and Pine", "Peppermint", "Teakwood", "Lavender", "Eucalyptus", "Unscented");
 
-    public FiberWash(int quantity, String fiberWashSize, String scent, boolean isSample) {
-        super(quantity);
+    public FiberWash(String fiberWashSize, String scent, boolean isSample) {
         this.fiberWashSize = fiberWashSize;
         this.scent = scent;
         this.isSample = isSample;

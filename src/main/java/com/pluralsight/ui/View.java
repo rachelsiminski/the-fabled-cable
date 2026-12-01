@@ -65,11 +65,11 @@ public class View {
                 - """);
     }
 
-//    public static void displayPatterns() {
-//        for (String pattern : patterns) {
-//            System.out.println(pattern + "\n");
-//        }
-//    }
+    public static void displayPatterns() {
+        for (String pattern : patterns) {
+            System.out.println(pattern + "\n");
+        }
+    }
 
     public static void displayMessageToUser(String message) {
         System.out.println(message);

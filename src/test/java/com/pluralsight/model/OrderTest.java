@@ -10,6 +10,6 @@ class OrderTest {
     void addItem() {
         Order order = new Order("Rachel");
         order.addItem(new Kit("small", "", "", "", "", false));
-        order.addItem(new FiberWash(3, "small", "Yuzu and Pine", false));
+        order.addItem(new FiberWash("small", "Yuzu and Pine", false));
     }
 }
