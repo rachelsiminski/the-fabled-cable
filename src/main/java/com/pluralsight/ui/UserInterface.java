@@ -1,7 +1,7 @@
 package com.pluralsight.ui;
 
 public class UserInterface {
-    private View view = new View();
+    private View view;
     private InputCollector inputCollector = new InputCollector();
     private String userChoice;
 
@@ -11,7 +11,7 @@ public class UserInterface {
         while (!userChoice.equals("0")) {
             switch (userChoice) {
                 case "1" -> runOrderScreen();
-                case "0" -> view.displayExitMessage("Thank you for joining us today!\nSee you next time!");
+                case "0" -> view.displayMessageToUser("Thank you for joining us today!\nSee you next time!");
             }
         }
         inputCollector.pressEnterToContinue();
@@ -46,7 +46,7 @@ public class UserInterface {
                 case "6" -> System.out.println("TODO: prompt for texture");
                 case "7" -> System.out.println("TODO: prompt for Accessories");
                 case "8" -> System.out.println("TODO: prompt for cake");
-                case "0" -> view.displayExitMessage("Kit build cancelled. Returning to Order Screen...");
+                case "0" -> view.displayMessageToUser("Kit build cancelled. Returning to Order Screen...");
             }
         }
         inputCollector.pressEnterToContinue();

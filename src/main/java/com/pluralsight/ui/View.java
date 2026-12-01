@@ -1,6 +1,6 @@
 package com.pluralsight.ui;
 
-public class View {
+public abstract class View {
 
     public void displayBanner() {
         System.out.println("""
@@ -65,7 +65,7 @@ public class View {
                 - """);
     }
 
-    public void displayExitMessage(String message) {
+    public void displayMessageToUser(String message) {
         System.out.println(message);
     }
 }
