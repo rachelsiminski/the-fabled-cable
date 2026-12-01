@@ -42,7 +42,7 @@ public class UserInterface {
         userChoice = InputCollector.promptForString();
 //        while (!userChoice.equals("0")) {
 //            switch (userChoice) {
-//                case "1" -> System.out.println("TODO: prompt for size");
+//                case "1" -> Processor.selectKitSize();
 //                case "2" -> System.out.println("TODO: prompt for craft");
 //                case "3" -> System.out.println("TODO: prompt for pattern");
 //                case "4" -> System.out.println("TODO: prompt for fiber");

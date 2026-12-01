@@ -1,5 +1,7 @@
 package com.pluralsight.model;
 
+import com.pluralsight.ui.Processor;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +49,7 @@ public class Kit {
     }
 
     public void setKitSize(String kitSize) {
-        this.kitSize = kitSize;
+        this.kitSize = Processor.processKitSize();
     }
 
     public String getPattern() {
