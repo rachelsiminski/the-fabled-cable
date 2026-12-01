@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 public class UserInterface {
     private View view = new View();
+    private InputCollector inputCollector = new InputCollector();
     private String userChoice;
 
     public void runHomeScreen() {
@@ -13,6 +14,7 @@ public class UserInterface {
                 case "0" -> view.displayExitMessage("Thank you for joining us today!\nSee you next time!");
             }
         }
+        inputCollector.pressEnterToContinue();
     }
 
     public void runOrderScreen() {
@@ -28,6 +30,7 @@ public class UserInterface {
                 case "0" -> System.out.println("TODO: Discard order, return to home screen");
             }
         }
+        inputCollector.pressEnterToContinue();
     }
 
     public void runKitBuildingScreen() {
@@ -46,5 +49,6 @@ public class UserInterface {
                 case "0" -> view.displayExitMessage("Kit build cancelled. Returning to Order Screen...");
             }
         }
+        inputCollector.pressEnterToContinue();
     }
 }
