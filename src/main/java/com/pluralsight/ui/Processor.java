@@ -6,26 +6,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Processor {
-    private static List<Pattern> patterns;
-
-    public static void initializePatternsList() {
-        // TODO: Patterns list should be file?
-        patterns = new ArrayList<>();
-        patterns.add(new Pattern("Hat", "Small"));
-        patterns.add(new Pattern("Scarf", "Small"));
-        patterns.add(new Pattern("Amigurumi", "Medium"));
-        patterns.add(new Pattern("Rug", "Medium"));
-        patterns.add(new Pattern("Blanket", "Large"));
-        patterns.add(new Pattern("Sweater", "Large"));
-    }
+    private static final List<Pattern> PATTERN_LIST = List.of(new Pattern("Hat", "Small"),
+            new Pattern("Scarf", "Small"),
+            new Pattern("Amigurumi", "Medium"),
+            new Pattern("Rug", "Medium"),
+            new Pattern("Blanket", "Large"),
+            new Pattern("Sweater", "Large"));
+    private static final List<String> COLOR_LIST = List.of("Black", "Gray", "Brown",
+            "Red", "Orange", "Blue", "Green", "Pink", "Variegated");
+    private static final List<String> TEXTURE_LIST = List.of("Tweed", "Heather",
+            "Metallic Strand", "Roving", "Hand-Spun", "Sequin");
 
     public static List<Pattern> getPatternsList() {
-        return patterns;
+        return PATTERN_LIST;
     }
 
     public static List<String> formatPatternsList() {
         List<String> patternInfoList = new ArrayList<>();
-        for (Pattern pattern : patterns) {
+        for (Pattern pattern : PATTERN_LIST) {
             patternInfoList.add(" ~ Name: " + pattern.getPatternName() + ", Size: " + pattern.getPatternSize() + "\n");
         }
         return patternInfoList;
@@ -40,7 +38,8 @@ public class Processor {
     }
 
     public static String processPattern() {
-        View.displayPatterns();
+        View.displayMessageToUser("~~ Patterns ~~");
+        View.displayStringListAsTable(formatPatternsList());
         String pattern = InputCollector.promptForString("""
                 
                 ~ Which pattern would you like? ~
@@ -66,5 +65,27 @@ public class Processor {
                 
                 - """);
     }
-    // String color, String texture
+
+    public static String processColor() {
+        View.displayMessageToUser("~~ Colors ~~");
+        View.displayStringListAsTable(COLOR_LIST);
+        return InputCollector.promptForString("""
+                
+                ~ Which color would you like? ~
+                
+                - """);
+        // TODO: Need color list because user can select the color for each yarn
+    }
+
+    public static String processTexture() {
+        View.displayMessageToUser("~~ Textures ~~");
+        View.displayStringListAsTable(TEXTURE_LIST);
+        return InputCollector.promptForString("""
+                
+                ~ Which texture would you like? ~
+                
+                - """);
+        // TODO: Need texture list because user can select the color for each yarn
+    }
+    // String texture
 }

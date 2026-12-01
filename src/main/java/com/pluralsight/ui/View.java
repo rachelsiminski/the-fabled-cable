@@ -2,6 +2,8 @@ package com.pluralsight.ui;
 
 import com.pluralsight.model.Pattern;
 
+import java.util.List;
+
 public class View {
 
     public static void displayBanner() {
@@ -67,11 +69,10 @@ public class View {
                 - """);
     }
 
-    public static void displayPatterns() {
-        System.out.println("~~ Patterns ~~");
+    public static void displayStringListAsTable(List<String> list) {
         System.out.println();
-        for (String pattern : Processor.formatPatternsList()) {
-            System.out.println(pattern);
+        for (String string : list) {
+            System.out.println(string);
         }
     }
 
