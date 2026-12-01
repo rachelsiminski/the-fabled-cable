@@ -16,6 +16,14 @@ public class Pattern extends Component {
         this.price = getPrice();
     }
 
+    public String getPatternName() {
+        return patternName;
+    }
+
+    public String getPatternSize() {
+        return patternSize;
+    }
+
     public BigDecimal getPrice() {
         return switch (patternSize.toLowerCase()) {
             case "small" -> new BigDecimal("2.00");

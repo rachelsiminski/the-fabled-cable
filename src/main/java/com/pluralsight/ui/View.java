@@ -1,5 +1,7 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.model.Pattern;
+
 public class View {
 
     public static void displayBanner() {
@@ -66,8 +68,10 @@ public class View {
     }
 
     public static void displayPatterns() {
-        for (String pattern : patterns) {
-            System.out.println(pattern + "\n");
+        System.out.println("~~ Patterns ~~");
+        System.out.println();
+        for (String pattern : Processor.formatPatternsList()) {
+            System.out.println(pattern);
         }
     }
 
