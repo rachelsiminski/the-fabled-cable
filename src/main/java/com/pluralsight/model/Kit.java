@@ -95,10 +95,7 @@ public class Kit {
     }
 
     private BigDecimal calculateKitPrice() {
-        calculateComponentsPrice();
-        calculateAccessoriesPrice();
-
-        return null;
+        return calculateComponentsPrice().add(calculateAccessoriesPrice());
     }
 
     private BigDecimal calculateComponentsPrice() {

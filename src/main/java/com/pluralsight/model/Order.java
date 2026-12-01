@@ -47,13 +47,13 @@ public class Order {
         // TODO #5: calculatePrice should calculate the total value of the items in items list and return the sum
         BigDecimal totalPrice = BigDecimal.ZERO;
         for (Object item : items) {
+            // if (item instanceof List<?>) {
+            // }
             if (item instanceof Component) {
                 totalPrice = totalPrice.add(((Component) item).getPrice());
             }
-            if (item instanceof List<?>) {
-//                for (Component component : getKit().getComponentsList()) {
-//                    totalPrice = totalPrice.add(component.getPrice());
-//                }
+            if (item instanceof Kit) {
+                ((Kit) item).getPrice();
             }
         }
         return totalPrice;
