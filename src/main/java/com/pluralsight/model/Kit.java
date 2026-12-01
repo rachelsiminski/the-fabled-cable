@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Kit {
-    private List<java.lang.Object> componentsList;
-    private List<Object> accessoryList;
+    private List<Object> componentsList;
+    private List<Component> accessoryList;
     private String kitSize;
     private String pattern;
     private String fiber;
@@ -34,11 +34,11 @@ public class Kit {
         this.componentsList = componentsList;
     }
 
-    public List<Object> getAccessoryList() {
+    public List<Component> getAccessoryList() {
         return accessoryList;
     }
 
-    public void setAccessoryList(List<Object> accessoryList) {
+    public void setAccessoryList(List<Component> accessoryList) {
         this.accessoryList = accessoryList;
     }
 
@@ -91,19 +91,42 @@ public class Kit {
     }
 
     public BigDecimal getPrice() {
-        return price;
+        return calculateKitPrice();
     }
 
-    private BigDecimal calculatePrice() {
-        // TODO #3: Implement calculate price method
+    private BigDecimal calculateKitPrice() {
+        calculateComponentsPrice();
+        calculateAccessoriesPrice();
+
         return null;
+    }
+
+    private BigDecimal calculateComponentsPrice() {
+        BigDecimal componentsPrice = BigDecimal.ZERO;
+        for (Object component : getComponentsList()) {
+            if (component instanceof Component) {
+                componentsPrice = componentsPrice.add(((Component) component).getPrice());
+            }
+            if (component instanceof List<?>) {
+                componentsPrice = componentsPrice.add(calculateAccessoriesPrice());
+            }
+        }
+        return componentsPrice;
+    }
+
+    private BigDecimal calculateAccessoriesPrice() {
+        BigDecimal accessoriesPrice = BigDecimal.ZERO;
+        for (Component accessory : getAccessoryList()) {
+            accessoriesPrice = accessoriesPrice.add(accessory.getPrice());
+        }
+        return accessoriesPrice;
     }
 
     public void addComponent(Object object) {
         componentsList.add(object);
     }
 
-    public void addAccessory(Object object) {
+    public void addAccessory(Component object) {
         accessoryList.add(object);
     }
 }
