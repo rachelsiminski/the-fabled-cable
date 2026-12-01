@@ -93,13 +93,19 @@ public class Processor {
         // TODO: Need texture list because user can select the color for each yarn
     }
 
-    public static List<Component> processAccessories() {
+    public static String processAccessory() {
         View.displayMessageToUser("~~ Accessories ~~");
-        View.displayStringListAsTable();
+        View.displayStringListAsTable(ACCESSORY_LIST);
+        return InputCollector.promptForString("""
+                
+                ~ Which accessory would you like? ~
+                
+                - """);
+        // TODO: Need accessory list because user can select the color for each yarn
     }
 
     public static Kit processBuildKit() {
-        return new Kit(processKitSize(), processPattern(), processFiber(),
+        return new Kit(processAccessory(), processKitSize(), processPattern(), processFiber(),
                 processColor(), processTexture(), processIsCaked());
     }
 }

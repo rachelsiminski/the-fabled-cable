@@ -8,7 +8,8 @@ import java.util.List;
 
 public class Kit {
     private List<Object> componentsList;
-    private List<Component> accessoryList;
+    //private List<Component> accessoryList;
+    private String accessory;
     private String kitSize;
     private String pattern;
     private String fiber;
@@ -17,9 +18,10 @@ public class Kit {
     private BigDecimal price;
     private boolean isCaked;
 
-    public Kit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+    public Kit(String accessory, String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
         this.componentsList = new ArrayList<>();
-        this.accessoryList = new ArrayList<>();
+        //this.accessoryList = new ArrayList<>();
+        this.accessory = accessory;
         this.kitSize = kitSize;
         this.pattern = pattern;
         this.fiber = fiber;
@@ -36,12 +38,20 @@ public class Kit {
         this.componentsList = componentsList;
     }
 
-    public List<Component> getAccessoryList() {
-        return accessoryList;
+//    public List<Component> getAccessoryList() {
+//        return accessoryList;
+//    }
+
+//    public void setAccessoryList(List<Component> accessoryList) {
+//        this.accessoryList = accessoryList;
+//    }
+
+    public String getAccessory() {
+        return accessory;
     }
 
-    public void setAccessoryList(List<Component> accessoryList) {
-        this.accessoryList = accessoryList;
+    public void setAccessory() {
+        this.accessory = accessory;
     }
 
     public String getKitSize() {
@@ -92,40 +102,40 @@ public class Kit {
         isCaked = Processor.processIsCaked();
     }
 
-    public BigDecimal getPrice() {
-        return calculateKitPrice();
-    }
+//    public BigDecimal getPrice() {
+//        return calculateKitPrice();
+//    }
+//
+//    private BigDecimal calculateKitPrice() {
+//        return calculateComponentsPrice().add(calculateAccessoriesPrice());
+//    }
+//
+//    private BigDecimal calculateComponentsPrice() {
+//        BigDecimal componentsPrice = BigDecimal.ZERO;
+//        for (Object component : getComponentsList()) {
+//            if (component instanceof Component) {
+//                componentsPrice = componentsPrice.add(((Component) component).getPrice());
+//            }
+//            if (component instanceof List<?>) {
+//                componentsPrice = componentsPrice.add(calculateAccessoriesPrice());
+//            }
+//        }
+//        return componentsPrice;
+//    }
 
-    private BigDecimal calculateKitPrice() {
-        return calculateComponentsPrice().add(calculateAccessoriesPrice());
-    }
-
-    private BigDecimal calculateComponentsPrice() {
-        BigDecimal componentsPrice = BigDecimal.ZERO;
-        for (Object component : getComponentsList()) {
-            if (component instanceof Component) {
-                componentsPrice = componentsPrice.add(((Component) component).getPrice());
-            }
-            if (component instanceof List<?>) {
-                componentsPrice = componentsPrice.add(calculateAccessoriesPrice());
-            }
-        }
-        return componentsPrice;
-    }
-
-    private BigDecimal calculateAccessoriesPrice() {
-        BigDecimal accessoriesPrice = BigDecimal.ZERO;
-        for (Component accessory : getAccessoryList()) {
-            accessoriesPrice = accessoriesPrice.add(accessory.getPrice());
-        }
-        return accessoriesPrice;
-    }
+//    private BigDecimal calculateAccessoriesPrice() {
+//        BigDecimal accessoriesPrice = BigDecimal.ZERO;
+//        for (Component accessory : getAccessoryList()) {
+//            accessoriesPrice = accessoriesPrice.add(accessory.getPrice());
+//        }
+//        return accessoriesPrice;
+//    }
 
     public void addComponent(Object object) {
         componentsList.add(object);
     }
 
-    public void addAccessory(Component object) {
-        accessoryList.add(object);
-    }
+//    public void addAccessory(Component object) {
+//        accessoryList.add(object);
+//    }
 }
