@@ -25,7 +25,8 @@ public class Processor {
     public static List<String> formatPatternsList() {
         List<String> patternInfoList = new ArrayList<>();
         for (Pattern pattern : PATTERN_LIST) {
-            patternInfoList.add(" ~ Name: " + pattern.getPatternName() + ", Size: " + pattern.getPatternSize() + "\n");
+            patternInfoList.add(" ~ Name: " + pattern.getPatternName() +
+                    ", Size: " + pattern.getPatternSize() + "\n");
         }
         return patternInfoList;
     }
@@ -90,6 +91,7 @@ public class Processor {
     }
 
     public static Kit processBuildKit() {
-        return new Kit(processKitSize(), processPattern(), processFiber(), processColor(), processTexture(), processIsCaked());
+        return new Kit(processKitSize(), processPattern(), processFiber(),
+                processColor(), processTexture(), processIsCaked());
     }
 }

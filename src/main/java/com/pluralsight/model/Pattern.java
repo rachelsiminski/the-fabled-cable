@@ -24,6 +24,7 @@ public class Pattern extends Component {
         return patternSize;
     }
 
+    @Override
     public BigDecimal getPrice() {
         return switch (patternSize.toLowerCase()) {
             case "small" -> new BigDecimal("2.00");

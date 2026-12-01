@@ -3,15 +3,12 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class ToolPouch {
+public class ToolPouch extends Component {
     private static final BigDecimal PRICE = new BigDecimal("7.00");
-
     private String craft;
-    private int quantity;
 
-    public ToolPouch(String craft, int quantity) {
+    public ToolPouch(String craft) {
         this.craft = craft;
-        this.quantity = quantity;
     }
 
     public String getCraft() {
@@ -22,23 +19,8 @@ public class ToolPouch {
         this.craft = craft;
     }
 
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        if (quantity < 1) {
-            // TODO #2: error message
-        } else {
-            this.quantity = quantity;
-        }
-    }
-
+    @Override
     public BigDecimal getPrice() {
         return PRICE;
     }
-
-//    public BigDecimal getTotal() {
-//        return getPrice().multiply(new BigDecimal(getQuantity())).setScale(2, RoundingMode.HALF_UP);
-//    }
 }
