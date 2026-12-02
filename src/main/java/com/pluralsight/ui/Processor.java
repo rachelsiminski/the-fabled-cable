@@ -106,19 +106,18 @@ public class Processor {
         // TODO: Need texture list because user can select the color for each yarn
     }
 
-    public static Accessory processAccessory() {
+    public static String processAccessory() {
         View.displayMessageToUser("~~ Accessories ~~");
         View.displayStringListAsTable(ACCESSORY_LIST);
-        return new Accessory(InputCollector.promptForString("""
+        return InputCollector.promptForString("""
                 
                 ~ Which accessory would you like? ~
                 
-                - """));
+                - """);
     }
 
     public static Kit processBuildKit() {
-        Kit kit = new Kit(processCraft(), processAccessory(), processKitSize(), processPattern(), processFiber(),
-                processColor(), processTexture(), processIsCaked());
+        Kit kit = new Kit();
         View.displayKitAsCard(kit);
         return kit;
     }

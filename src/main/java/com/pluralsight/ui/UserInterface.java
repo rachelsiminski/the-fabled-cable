@@ -38,19 +38,7 @@ public class UserInterface {
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
         do {
             View.displayKitBuildingScreen();
-            userChoice = InputCollector.promptForString();
-            switch (userChoice) {
-                case "1" -> Processor.processKitSize();
-                case "2" -> Processor.processCraft();
-                case "3" -> Processor.processPattern();
-                case "4" -> Processor.processFiber();
-                case "5" -> Processor.processColor();
-                case "6" -> Processor.processTexture();
-                case "7" -> Processor.processAccessory();
-                case "8" -> Processor.processIsCaked();
-                case "0" -> View.displayMessageToUser("Kit build cancelled. Returning to Order Screen...");
-                default -> View.displayMessageToUser("Please enter a number 1 through 8 to Build Kit, or 0 the Cancel Kit Build.");
-            }
+
             newOrder.buildKit();
         } while (!userChoice.equals("0"));
     }

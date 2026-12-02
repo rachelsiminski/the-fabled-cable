@@ -19,17 +19,17 @@ public class Kit {
     private BigDecimal price;
     private boolean isCaked;
 
-    public Kit(String craft, Accessory accessory, String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+    public Kit() {
         this.componentsList = new ArrayList<>();
         this.accessoryList = new ArrayList<>();
-        this.craft = craft;
-        this.accessory = accessory;
-        this.kitSize = kitSize;
-        this.pattern = pattern;
-        this.fiber = fiber;
-        this.color = color;
-        this.texture = texture;
-        this.isCaked = isCaked;
+        this.craft = Processor.processCraft();
+        this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
+        this.kitSize = Processor.processKitSize();
+        this.pattern = Processor.processPattern();
+        this.fiber = Processor.processFiber();
+        this.color = Processor.processColor();
+        this.texture = Processor.processTexture();
+        this.isCaked = Processor.processIsCaked();
     }
 
     public List<Object> getComponentsList() {
@@ -61,7 +61,7 @@ public class Kit {
     }
 
     public void setAccessory(Accessory accessory) {
-        this.accessory = Processor.processAccessory();
+        this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
     }
 
     public String getKitSize() {
@@ -139,6 +139,15 @@ public class Kit {
             accessoriesPrice = accessoriesPrice.add(accessory.getPrice());
         }
         return accessoriesPrice;
+    }
+
+    private String calculateAccessorySize() {
+        return switch (getKitSize()) {
+            case "small" -> "small";
+            case "medium" -> "medium";
+            case "large" -> "large";
+            default -> throw new IllegalStateException("Unexpected value: " + getKitSize());
+        };
     }
 
     public void addComponent(Object object) {

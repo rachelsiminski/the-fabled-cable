@@ -9,9 +9,9 @@ public class Accessory extends Component {
     private String accessoryName;
     private String accessorySize;
 
-    public Accessory(String accessoryName) {
+    public Accessory(String accessoryName, String accessorySize) {
         this.accessoryName = accessoryName;
-        this.accessorySize = calculateAccessorySize();
+        this.accessorySize = accessorySize;
     }
 
     public String getAccessoryName() {
@@ -23,16 +23,7 @@ public class Accessory extends Component {
     }
 
     public void setAccessorySize(String accessorySize) {
-        this.accessorySize = calculateAccessorySize();
-    }
-
-    private String calculateAccessorySize() {
-        return switch (Kit.getKitSize()) {
-            case "small" -> "small";
-            case "medium" -> "medium";
-            case "large" -> "large";
-            default -> throw new IllegalStateException("Unexpected value: " + Kit.getKitSize());
-        };
+        this.accessorySize = accessorySize;
     }
 
     @Override
