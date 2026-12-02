@@ -1,7 +1,6 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 public class ToolPouch extends Component {
     private static final BigDecimal PRICE = new BigDecimal("7.00");
