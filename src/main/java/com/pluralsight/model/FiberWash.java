@@ -5,24 +5,15 @@ import java.math.RoundingMode;
 import java.util.List;
 
 public class FiberWash extends Component {
+//    private static final List<String> SCENTS_LIST = List.of("Yuzu and Pine", "Peppermint",
+//            "Teakwood", "Lavender", "Eucalyptus", "Unscented");
     private String fiberWashSize;
     private String scent;
     private BigDecimal price;
-    private boolean isSample;
-    public static final List<String> SCENTS = List.of("Yuzu and Pine", "Peppermint", "Teakwood", "Lavender", "Eucalyptus", "Unscented");
 
-    public FiberWash(String fiberWashSize, String scent, boolean isSample) {
+    public FiberWash(String fiberWashSize, String scent) {
         this.fiberWashSize = fiberWashSize;
         this.scent = scent;
-        this.isSample = isSample;
-    }
-
-    public boolean isSample() {
-        return isSample;
-    }
-
-    public void setSample(boolean sample) {
-        isSample = sample;
     }
 
     public String getScent() {
@@ -48,7 +39,7 @@ public class FiberWash extends Component {
 
     private BigDecimal calculatePrice() {
         BigDecimal price;
-        if (getFiberWashSize().equalsIgnoreCase("sample") || isSample()) {
+        if (getFiberWashSize().equalsIgnoreCase("sample")) {
             price = BigDecimal.ZERO;
         } else if (getFiberWashSize().equalsIgnoreCase("small")) {
             price = new BigDecimal("5.00").setScale(2, RoundingMode.HALF_UP);

@@ -1,5 +1,8 @@
 package com.pluralsight.model;
 
+import com.pluralsight.ui.InputCollector;
+import com.pluralsight.ui.Processor;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +64,23 @@ public class Order {
 
     public void addItem(Object item) {
         items.add(item);
+    }
+
+    public void addFiberWash() {
+        String scent = Processor.processGetFiberWashScent();
+        String fiberWashSize;
+        boolean containsFiberWash = false;
+        for (Object item : items) {
+            if (item.getClass().equals("FiberWash")) {
+                containsFiberWash = true;
+            }
+            if (containsFiberWash) {
+                fiberWashSize = Processor.processGetFiberWashSize();
+            } else {
+                fiberWashSize = kit.getKitSize();
+            }
+            items.add(new FiberWash(fiberWashSize, scent));
+        }
     }
 
 }

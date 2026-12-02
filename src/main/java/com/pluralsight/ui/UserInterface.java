@@ -8,8 +8,8 @@ public class UserInterface {
 
     public void runHomeScreen() {
         View.displayHomeScreen();
-        userChoice = InputCollector.promptForString();
         do {
+            userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> runOrderScreen();
                 case "0" -> View.displayMessageToUser("Thank you for joining us today!\nSee you next time!");
@@ -22,12 +22,11 @@ public class UserInterface {
     public void runOrderScreen() {
         Order newOrder = new Order(InputCollector.promptForString("Enter your name: \n\n- "));
         View.displayOrderScreen();
-        userChoice = InputCollector.promptForString();
         do {
+            userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> runKitBuildingScreen();
-                case "2" -> System.out.println("TODO: addFiberWash()");
-                // addFiberWash() and addToolPouch() should call a common method
+                case "2" -> newOrder.addFiberWash();
                 case "3" -> System.out.println("TODO: addToolPouch()");
                 case "4" -> System.out.println("TODO: checkout()");
                 case "0" -> View.displayMessageToUser("Order cancelled, returning to Home screen...");

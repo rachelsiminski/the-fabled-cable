@@ -20,9 +20,31 @@ public class Processor {
             "Metallic Strand", "Roving", "Hand-Spun", "Sequin");
     private static final List<String> ACCESSORY_LIST = List.of("Knitting needles", "Crochet hook",
             "Stitch markers", "Measuring tape", "Needle caps", "Buttons");
+    private static final List<String> SCENTS_LIST = List.of("Yuzu and Pine", "Peppermint",
+            "Teakwood", "Lavender", "Eucalyptus", "Unscented");
+    private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Sample", "Small", "Medium", "Large");
 
     public static List<Pattern> getPatternsList() {
         return PATTERN_LIST;
+    }
+
+    public static List<String> getColorList() {
+        return COLOR_LIST;
+    }
+
+    public static List<String> getTextureList() {
+        return TEXTURE_LIST;
+    }
+
+    public static List<String> getAccessoryList() {
+        return ACCESSORY_LIST;
+    }
+    public static List<String> getScentsList() {
+        return SCENTS_LIST;
+    }
+
+    public static List<String> getFiberWashSizeList() {
+        return FIBER_WASH_SIZE_LIST;
     }
 
     public static List<String> formatPatternsList() {
@@ -107,5 +129,25 @@ public class Processor {
     public static Kit processBuildKit() {
         return new Kit(processAccessory(), processKitSize(), processPattern(), processFiber(),
                 processColor(), processTexture(), processIsCaked());
+    }
+
+    public static String processGetFiberWashScent() {
+        View.displayMessageToUser("~~ Fiber Washes ~~");
+        View.displayStringListAsTable(SCENTS_LIST);
+        return InputCollector.promptForString("""
+                
+                ~ Which scent would you like? ~
+                
+                - """);
+    }
+
+    public static String processGetFiberWashSize() {
+        View.displayMessageToUser("~ Size ~");
+        View.displayStringListAsTable(FIBER_WASH_SIZE_LIST);
+        return InputCollector.promptForString("""
+                
+                ~ Which size would you like? ~
+                
+                - """);
     }
 }
