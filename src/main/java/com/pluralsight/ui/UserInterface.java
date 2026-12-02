@@ -36,11 +36,8 @@ public class UserInterface {
     }
 
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
-        do {
-            View.displayKitBuildingScreen();
-
-            newOrder.buildKit();
-        } while (!userChoice.equals("0"));
+        View.displayKitBuildingScreen();
+        newOrder.buildKit();
     }
 
 }

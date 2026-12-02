@@ -63,9 +63,8 @@ public class View {
                 (6) Select Texture
                 (7) Select Accessories
                 (8) Cake It?
-                (0) Save Kit and Return
                 
-                Enter your selection:
+                Enter your selections for each step:
                 
                 - """);
     }

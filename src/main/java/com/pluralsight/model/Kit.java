@@ -22,9 +22,9 @@ public class Kit {
     public Kit() {
         this.componentsList = new ArrayList<>();
         this.accessoryList = new ArrayList<>();
+        this.kitSize = Processor.processKitSize();
         this.craft = Processor.processCraft();
         this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
-        this.kitSize = Processor.processKitSize();
         this.pattern = Processor.processPattern();
         this.fiber = Processor.processFiber();
         this.color = Processor.processColor();
@@ -142,7 +142,7 @@ public class Kit {
     }
 
     private String calculateAccessorySize() {
-        return switch (getKitSize()) {
+        return switch (getKitSize().toLowerCase()) {
             case "small" -> "small";
             case "medium" -> "medium";
             case "large" -> "large";

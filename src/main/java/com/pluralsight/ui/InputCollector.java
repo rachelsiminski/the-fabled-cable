@@ -41,7 +41,6 @@ public class InputCollector {
         return switch (userInput.toLowerCase()) {
             case "y" -> true;
             case "n" -> false;
-            //default -> View.displayMessageToUser("Invalid selection, please enter 'y' to have your yarn caked or 'n' to skip.");
             default -> throw new IllegalStateException("Unexpected value: " + userInput.toLowerCase());
         };
     }
