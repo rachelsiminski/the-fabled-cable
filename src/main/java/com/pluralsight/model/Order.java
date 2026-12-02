@@ -39,7 +39,7 @@ public class Order {
     }
 
     public void buildKit() {
-        Kit newKit = Processor.processBuildKit();
+        kit = Processor.processBuildKit();
     }
 
     public BigDecimal getTotalPrice() {

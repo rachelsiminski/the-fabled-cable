@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.model.Pattern;
+import com.pluralsight.model.Kit;
+import com.pluralsight.model.Order;
 
 import java.util.List;
 
@@ -78,5 +79,20 @@ public class View {
 
     public static void displayMessageToUser(String message) {
         System.out.println(message);
+    }
+
+    public static void displayKitAsCard(Kit kit) {
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("~~~ Your Kit ~~~");
+        System.out.printf("~ Craft: %s ~%n", kit.getCraft());
+        System.out.printf("~ Accessory: %s ~%n", kit.getAccessory());
+        System.out.printf("~ Size:      %s ~%n", kit.getKitSize());
+        System.out.printf("~ Pattern:   %s ~%n", kit.getPattern());
+        System.out.printf("~ Fiber:     %s ~%n", kit.getFiber());
+        System.out.printf("~ Color:     %s ~%n", kit.getColor());
+        System.out.printf("~ Texture:   %s ~%n", kit.getTexture());
+        System.out.printf("~ Caked:     %s ~%n", kit.isCaked());
+        System.out.printf("~ Price:     $%.2f ~%n", kit.getPrice());
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
     }
 }

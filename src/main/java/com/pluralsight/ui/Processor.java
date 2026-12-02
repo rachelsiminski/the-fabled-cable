@@ -1,7 +1,7 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.model.Component;
 import com.pluralsight.model.Kit;
+import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
@@ -115,8 +115,10 @@ public class Processor {
     }
 
     public static Kit processBuildKit() {
-        return new Kit(processCraft(), processAccessory(), processKitSize(), processPattern(), processFiber(),
+        Kit kit = new Kit(processCraft(), processAccessory(), processKitSize(), processPattern(), processFiber(),
                 processColor(), processTexture(), processIsCaked());
+        View.displayKitAsCard(kit);
+        return kit;
     }
 
     public static String processGetFiberWashScent() {
