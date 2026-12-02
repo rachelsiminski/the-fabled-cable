@@ -1,15 +1,13 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.List;
 
 public class FiberWash extends Component {
-//    private static final List<String> SCENTS_LIST = List.of("Yuzu and Pine", "Peppermint",
-//            "Teakwood", "Lavender", "Eucalyptus", "Unscented");
+    private static final BigDecimal SMALL_PRICE = new BigDecimal("5.00");
+    private static final BigDecimal MEDIUM_PRICE = new BigDecimal("8.00");
+    private static final BigDecimal LARGE_PRICE = new BigDecimal("11.00");
     private String fiberWashSize;
     private String scent;
-    private BigDecimal price;
 
     public FiberWash(String fiberWashSize, String scent) {
         this.fiberWashSize = fiberWashSize;
@@ -38,19 +36,14 @@ public class FiberWash extends Component {
     }
 
     private BigDecimal calculatePrice() {
-        BigDecimal price;
-        if (getFiberWashSize().equalsIgnoreCase("sample")) {
-            price = BigDecimal.ZERO;
-        } else if (getFiberWashSize().equalsIgnoreCase("small")) {
-            price = new BigDecimal("5.00").setScale(2, RoundingMode.HALF_UP);
+        if (getFiberWashSize().equalsIgnoreCase("small")) {
+            return SMALL_PRICE;
         } else if (getFiberWashSize().equalsIgnoreCase("medium")) {
-            price = new BigDecimal("8.00").setScale(2, RoundingMode.HALF_UP);
+            return MEDIUM_PRICE;
         } else if (getFiberWashSize().equalsIgnoreCase("large")) {
-            price = new BigDecimal("11.00").setScale(2, RoundingMode.HALF_UP);
+            return LARGE_PRICE;
         } else {
-            price = BigDecimal.ZERO;
-            // Error Message?
+            return BigDecimal.ZERO;
         }
-        return price;
     }
 }
