@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.data.ReceiptWriter;
+import com.pluralsight.model.Accessory;
 import com.pluralsight.model.Kit;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
@@ -105,15 +106,14 @@ public class Processor {
         // TODO: Need texture list because user can select the color for each yarn
     }
 
-    public static String processAccessory() {
+    public static Accessory processAccessory() {
         View.displayMessageToUser("~~ Accessories ~~");
         View.displayStringListAsTable(ACCESSORY_LIST);
-        return InputCollector.promptForString("""
+        return new Accessory(InputCollector.promptForString("""
                 
                 ~ Which accessory would you like? ~
                 
-                - """);
-        // TODO: Need accessory list because user can select the color for each yarn
+                - """));
     }
 
     public static Kit processBuildKit() {
