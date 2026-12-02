@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.Kit;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
@@ -159,5 +160,9 @@ public class Processor {
 
     public static String processGetToolPouchCraft() {
         return processCraft();
+    }
+
+    public static void processCheckout(Order order) {
+        ReceiptWriter.saveReceipt(order);
     }
 }

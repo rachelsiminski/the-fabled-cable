@@ -28,7 +28,7 @@ public class UserInterface {
                 case "1" -> runKitBuildingScreen();
                 case "2" -> newOrder.addFiberWash();
                 case "3" -> newOrder.addToolPouch();
-                case "4" -> System.out.println("TODO: checkout()");
+                case "4" -> newOrder.checkout(newOrder);
                 case "0" -> View.displayMessageToUser("Order cancelled, returning to Home screen...");
                 default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
             }

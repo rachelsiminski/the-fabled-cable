@@ -102,4 +102,8 @@ public class Order {
             View.displayMessageToUser("Tool pouch added to order!");
         }
     }
+
+    public void checkout(Order order) {
+        Processor.processCheckout(order);
+    }
 }
