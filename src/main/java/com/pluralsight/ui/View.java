@@ -72,8 +72,8 @@ public class View {
 
     public static void displayStringListAsTable(List<String> list) {
         System.out.println();
-        for (String string : list) {
-            System.out.println(string);
+        for (int i = 0; i < list.size(); i++) {
+            System.out.printf("(%d) %s%n", i, list.get(i));
         }
     }
 

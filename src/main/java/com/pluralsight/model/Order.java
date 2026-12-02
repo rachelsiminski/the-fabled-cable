@@ -102,5 +102,4 @@ public class Order {
             View.displayMessageToUser("Tool pouch added to order!");
         }
     }
-
 }
