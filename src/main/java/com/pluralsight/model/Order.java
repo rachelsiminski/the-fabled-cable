@@ -85,13 +85,21 @@ public class Order {
             View.displayMessageToUser(fiberWash.getScent());
             View.displayMessageToUser(fiberWash.getFiberWashSize());
             addItem(fiberWash);
+            View.displayMessageToUser("Fiber wash added to order!");
         }
     }
 
     public void addToolPouch() {
         boolean choice = Processor.processAddToolPouch();
+        String craft;
         if (choice) {
-            addItem(new ToolPouch(kit.getCraft()));
+            if (items.contains(kit)) {
+                craft = kit.getCraft();
+            } else {
+                craft = Processor.processGetToolPouchCraft();
+            }
+            addItem(new ToolPouch(craft));
+            View.displayMessageToUser("Tool pouch added to order!");
         }
     }
 

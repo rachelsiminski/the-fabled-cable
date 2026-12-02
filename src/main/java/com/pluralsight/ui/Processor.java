@@ -37,7 +37,7 @@ public class Processor {
         View.displayMessageToUser("~~ Craft ~~");
         return InputCollector.promptForString("""
                 
-                ~ Would you like your kit to be knit or crochet? ~
+                ~ Would you prefer knit or crochet? ~
                 
                 Please enter 'k' for knit or 'c' for crochet.
                 
@@ -155,5 +155,9 @@ public class Processor {
             case "n" -> false;
             default -> throw new IllegalStateException("Unexpected value: " + userChoice.toLowerCase());
         };
+    }
+
+    public static String processGetToolPouchCraft() {
+        return processCraft();
     }
 }
