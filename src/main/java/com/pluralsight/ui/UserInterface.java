@@ -8,8 +8,8 @@ public class UserInterface {
     private Order newOrder;
 
     public void runHomeScreen() {
-        View.displayHomeScreen();
         do {
+            View.displayHomeScreen();
             userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> runOrderScreen();
@@ -21,8 +21,8 @@ public class UserInterface {
 
     public void runOrderScreen() {
         newOrder = new Order(InputCollector.promptForString("Enter your name: \n\n- "));
-        View.displayOrderScreen();
         do {
+            View.displayOrderScreen();
             userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> runKitBuildingScreen();
@@ -36,9 +36,9 @@ public class UserInterface {
     }
 
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
-        View.displayKitBuildingScreen();
-        userChoice = InputCollector.promptForString();
-        while (!userChoice.equals("0")) {
+        do {
+            View.displayKitBuildingScreen();
+            userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> Processor.processKitSize();
                 case "2" -> Processor.processCraft();
@@ -52,7 +52,7 @@ public class UserInterface {
                 default -> View.displayMessageToUser("Please enter a number 1 through 8 to Build Kit, or 0 the Cancel Kit Build.");
             }
             newOrder.buildKit();
-        }
+        } while (!userChoice.equals("0"));
     }
 
 }

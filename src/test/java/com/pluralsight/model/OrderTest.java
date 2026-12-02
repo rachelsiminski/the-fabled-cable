@@ -9,7 +9,7 @@ class OrderTest {
     @Test
     void addItem() {
         Order order = new Order("Rachel");
-        order.addItem(new Kit("small", "", "", "", "", false));
-        order.addItem(new FiberWash("small", "Yuzu and Pine", false));
+        order.addItem(new Kit("knit", "small", "", "", "", "", "", false));
+        order.addItem(new FiberWash("small", "Yuzu and Pine"));
     }
 }

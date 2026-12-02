@@ -11,29 +11,27 @@ public class InputCollector {
     }
 
     public static String promptForString() {
-        String userInput = scanner.nextLine().trim();
-        validateStringInput(userInput);
-        return userInput;
+        return promptForString("");
     }
 
     public static String promptForString(String prompt) {
-        View.displayMessageToUser(prompt);
-        String userInput = scanner.nextLine().trim();
-        validateStringInput(userInput);
-        return userInput;
+        while (true) {
+            if (!prompt.isEmpty()) {
+                View.displayMessageToUser(prompt);
+            }
+            String userInput = scanner.nextLine().trim();
+            if (validateStringInput(userInput)) {
+                return userInput;
+            }
+        }
     }
 
-    private static String validateStringInput(String input) {
-        while (true) {
-           if (input.isEmpty()) {
-                View.displayMessageToUser("Your input wasn't recorded. Please try again!");
-                continue;
-            }
-//            if (input.contains("|")) {
-//                System.out.println("Please do not use '|', try again.");
-//                continue;
-//            }
-            return input;
+    private static boolean validateStringInput(String input) {
+        if (input.isEmpty()) {
+            View.displayMessageToUser("Input not recorded! Please try again.");
+            return false;
+        } else {
+            return true;
         }
         // TODO: Try/Catch?
     }

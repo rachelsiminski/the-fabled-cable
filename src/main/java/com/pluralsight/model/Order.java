@@ -2,6 +2,7 @@ package com.pluralsight.model;
 
 import com.pluralsight.ui.InputCollector;
 import com.pluralsight.ui.Processor;
+import com.pluralsight.ui.View;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ public class Order {
         String fiberWashSize;
         boolean containsFiberWash = false;
         for (Object item : items) {
-            if (item.getClass().equals("FiberWash")) {
+            if (item instanceof FiberWash) {
                 containsFiberWash = true;
             }
             if (containsFiberWash) {
@@ -80,7 +81,10 @@ public class Order {
             } else {
                 fiberWashSize = kit.getKitSize();
             }
-            addItem(new FiberWash(fiberWashSize, scent));
+            FiberWash fiberWash = new FiberWash(fiberWashSize, scent);
+            View.displayMessageToUser(fiberWash.getScent());
+            View.displayMessageToUser(fiberWash.getFiberWashSize());
+            addItem(fiberWash);
         }
     }
 
