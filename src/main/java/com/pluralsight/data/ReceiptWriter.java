@@ -21,7 +21,7 @@ public class ReceiptWriter {
         Path folder = Path.of("receipts");
         Path file = folder.resolve(fileName);
         try (BufferedWriter bufferedWriter = Files.newBufferedWriter(file)) {
-            bufferedWriter.write(formatReceipt(order) + "\n");
+            bufferedWriter.write(LocalDateTime.now().format(formatter) + " " + formatReceipt(order) + "\n");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -35,13 +35,13 @@ public class ReceiptWriter {
         for (Object item : items) {
             itemStrings.add(item.toString());
         }
-        return name + " " + itemStrings.stream() + " " + price;
+        return name + "\n" + formatStringListAsTable(itemStrings.stream().toList()) + " " + price;
     }
 
     public static String formatStringListAsTable(List<String> list) {
         String table = "";
         for (int i = 0; i < list.size(); i++) {
-            table = table.concat("(" + i + ") " + list.get(i));
+            table = table.concat("(" + (i + 1) + ") " + list.get(i) + "\n");
         }
         return table;
     }

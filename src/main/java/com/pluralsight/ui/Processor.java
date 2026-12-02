@@ -7,6 +7,7 @@ import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Processor {
     private static final List<Pattern> PATTERN_LIST = List.of(new Pattern("Hat", "Small"),
@@ -163,6 +164,15 @@ public class Processor {
     }
 
     public static void processCheckout(Order order) {
+        List<String> itemsStrings = order.getItems().stream().map(String::valueOf).collect(Collectors.toList());
+        View.displayMessageToUser(order.getCustomerName());
+        View.displayMessageToUser("");
+        View.displayStringListAsTable(itemsStrings);
+        View.displayMessageToUser("");
+        if (order.getItems().contains(order.getKit())) {
+            View.displayKitAsCard(order.getKit());
+        }
+
         ReceiptWriter.saveReceipt(order);
     }
 }
