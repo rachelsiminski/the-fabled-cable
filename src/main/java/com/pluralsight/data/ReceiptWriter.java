@@ -37,4 +37,12 @@ public class ReceiptWriter {
         }
         return name + " " + itemStrings.stream() + " " + price;
     }
+
+    public static String formatStringListAsTable(List<String> list) {
+        String table = "";
+        for (int i = 0; i < list.size(); i++) {
+            table = table.concat("(" + i + ") " + list.get(i));
+        }
+        return table;
+    }
 }
