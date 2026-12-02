@@ -38,9 +38,9 @@ public class Order {
         return kit;
     }
 
-//    public void createKit(String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
-//        this.kit = new Kit(kitSize, pattern, fiber, color, texture, isCaked);
-//    }
+    public void buildKit() {
+        Kit newKit = Processor.processBuildKit();
+    }
 
     public BigDecimal getTotalPrice() {
         return calculatePrice();
@@ -79,7 +79,14 @@ public class Order {
             } else {
                 fiberWashSize = kit.getKitSize();
             }
-            items.add(new FiberWash(fiberWashSize, scent));
+            addItem(new FiberWash(fiberWashSize, scent));
+        }
+    }
+
+    public void addToolPouch() {
+        boolean choice = Processor.processAddToolPouch();
+        if (choice) {
+            addItem(new ToolPouch(kit.getCraft()));
         }
     }
 

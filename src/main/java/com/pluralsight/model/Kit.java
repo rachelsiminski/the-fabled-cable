@@ -9,6 +9,7 @@ import java.util.List;
 public class Kit {
     private List<Object> componentsList;
     private List<Component> accessoryList;
+    private String craft;
     private String accessory;
     private String kitSize;
     private String pattern;
@@ -18,9 +19,10 @@ public class Kit {
     private BigDecimal price;
     private boolean isCaked;
 
-    public Kit(String accessory, String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
+    public Kit(String craft, String accessory, String kitSize, String pattern, String fiber, String color, String texture, boolean isCaked) {
         this.componentsList = new ArrayList<>();
         this.accessoryList = new ArrayList<>();
+        this.craft = craft;
         this.accessory = accessory;
         this.kitSize = kitSize;
         this.pattern = pattern;
@@ -46,12 +48,20 @@ public class Kit {
         this.accessoryList = accessoryList;
     }
 
+    public String getCraft() {
+        return craft;
+    }
+
+    public void setCraft(String craft) {
+        this.craft = Processor.processCraft();
+    }
+
     public String getAccessory() {
         return accessory;
     }
 
-    public void setAccessory() {
-        this.accessory = accessory;
+    public void setAccessory(String accessory) {
+        this.accessory = Processor.processAccessory();
     }
 
     public String getKitSize() {

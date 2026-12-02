@@ -24,29 +24,6 @@ public class Processor {
             "Teakwood", "Lavender", "Eucalyptus", "Unscented");
     private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Sample", "Small", "Medium", "Large");
 
-    public static List<Pattern> getPatternsList() {
-        return PATTERN_LIST;
-    }
-
-    public static List<String> getColorList() {
-        return COLOR_LIST;
-    }
-
-    public static List<String> getTextureList() {
-        return TEXTURE_LIST;
-    }
-
-    public static List<String> getAccessoryList() {
-        return ACCESSORY_LIST;
-    }
-    public static List<String> getScentsList() {
-        return SCENTS_LIST;
-    }
-
-    public static List<String> getFiberWashSizeList() {
-        return FIBER_WASH_SIZE_LIST;
-    }
-
     public static List<String> formatPatternsList() {
         List<String> patternInfoList = new ArrayList<>();
         for (Pattern pattern : PATTERN_LIST) {
@@ -54,6 +31,17 @@ public class Processor {
                     ", Size: " + pattern.getPatternSize() + "\n");
         }
         return patternInfoList;
+    }
+
+    public static String processCraft() {
+        View.displayMessageToUser("~~ Craft ~~");
+        return InputCollector.promptForString("""
+                
+                ~ Would you like your kit to be knit or crochet? ~
+                
+                Please enter 'k' for knit or 'c' for crochet.
+                
+                - """);
     }
 
     public static String processKitSize() {
@@ -127,7 +115,7 @@ public class Processor {
     }
 
     public static Kit processBuildKit() {
-        return new Kit(processAccessory(), processKitSize(), processPattern(), processFiber(),
+        return new Kit(processCraft(), processAccessory(), processKitSize(), processPattern(), processFiber(),
                 processColor(), processTexture(), processIsCaked());
     }
 
@@ -149,5 +137,21 @@ public class Processor {
                 ~ Which size would you like? ~
                 
                 - """);
+    }
+
+    public static boolean processAddToolPouch() {
+        View.displayMessageToUser("~~ Tool Pouch ~~");
+        String userChoice = InputCollector.promptForString("""
+                
+                ~ Would you like to add a tool pouch for $7.00? ~
+                
+                Please enter 'y' for yes, or 'n' for no
+                
+                - """);
+        return switch (userChoice.toLowerCase()) {
+            case "y" -> true;
+            case "n" -> false;
+            default -> throw new IllegalStateException("Unexpected value: " + userChoice.toLowerCase());
+        };
     }
 }
