@@ -23,7 +23,7 @@ public class View {
 
     public static void displayHomeScreen() {
         displayBanner();
-        System.out.println("""
+        System.out.print("""
                 ~~~~ Welcome to The Fabled Cable ~~~~
                 
                 
@@ -37,7 +37,7 @@ public class View {
     }
 
     public static void displayOrderScreen() {
-        System.out.println("""
+        System.out.print("""
                 
                 ~~ New Order ~~
                 (1) Build New Kit
@@ -52,7 +52,7 @@ public class View {
     }
 
     public static void displayKitBuildingScreen() {
-        System.out.println("""
+        System.out.print("""
                 
                 ~~ Kit Builder ~~
                 (1) Select Size
@@ -78,7 +78,7 @@ public class View {
     }
 
     public static void displayMessageToUser(String message) {
-        System.out.println(message);
+        System.out.print(message);
     }
 
     public static void displayKitAsCard(Kit kit) {

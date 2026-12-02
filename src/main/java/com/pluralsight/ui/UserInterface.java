@@ -5,6 +5,7 @@ import com.pluralsight.model.Order;
 
 public class UserInterface {
     private String userChoice;
+    private Order newOrder;
 
     public void runHomeScreen() {
         View.displayHomeScreen();
@@ -16,44 +17,42 @@ public class UserInterface {
                 default -> View.displayMessageToUser("Please enter 1 to start a New Order or 0 to Exit the Program.");
             }
         } while (!userChoice.equals("0"));
-        InputCollector.pressEnterToContinue();
     }
 
     public void runOrderScreen() {
-        Order newOrder = new Order(InputCollector.promptForString("Enter your name: \n\n- "));
+        newOrder = new Order(InputCollector.promptForString("Enter your name: \n\n- "));
         View.displayOrderScreen();
         do {
             userChoice = InputCollector.promptForString();
             switch (userChoice) {
                 case "1" -> runKitBuildingScreen();
                 case "2" -> newOrder.addFiberWash();
-                case "3" -> System.out.println("TODO: addToolPouch()");
+                case "3" -> newOrder.addToolPouch();
                 case "4" -> System.out.println("TODO: checkout()");
                 case "0" -> View.displayMessageToUser("Order cancelled, returning to Home screen...");
                 default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
             }
         } while (!userChoice.equals("0"));
-        InputCollector.pressEnterToContinue();
     }
 
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
         View.displayKitBuildingScreen();
         userChoice = InputCollector.promptForString();
-//        while (!userChoice.equals("0")) {
-//            switch (userChoice) {
-//                case "1" -> Processor.selectKitSize();
-//                case "2" -> System.out.println("TODO: prompt for craft");
-//                case "3" -> System.out.println("TODO: prompt for pattern");
-//                case "4" -> System.out.println("TODO: prompt for fiber");
-//                case "5" -> System.out.println("TODO: prompt for color");
-//                case "6" -> System.out.println("TODO: prompt for texture");
-//                case "7" -> System.out.println("TODO: prompt for Accessories");
-//                case "8" -> System.out.println("TODO: prompt for cake");
-//                case "0" -> View.displayMessageToUser("Kit build cancelled. Returning to Order Screen...");
-//                default -> View.displayMessageToUser("Please enter a number 1 through 8 to Build Kit, or 0 the Cancel Kit Build.");
-//            }
-//        }
-        InputCollector.pressEnterToContinue();
+        while (!userChoice.equals("0")) {
+            switch (userChoice) {
+                case "1" -> Processor.processKitSize();
+                case "2" -> Processor.processCraft();
+                case "3" -> Processor.processPattern();
+                case "4" -> Processor.processFiber();
+                case "5" -> Processor.processColor();
+                case "6" -> Processor.processTexture();
+                case "7" -> Processor.processAccessory();
+                case "8" -> Processor.processIsCaked();
+                case "0" -> View.displayMessageToUser("Kit build cancelled. Returning to Order Screen...");
+                default -> View.displayMessageToUser("Please enter a number 1 through 8 to Build Kit, or 0 the Cancel Kit Build.");
+            }
+            newOrder.buildKit();
+        }
     }
 
 }
