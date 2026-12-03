@@ -84,35 +84,63 @@ public class Processor {
     }
 
     public static boolean processIsCaked() {
-        return InputCollector.promptForCake("""
+        View.displayMessageToUser("""
+                ~~ Cake ~~
+                (1) Yes
+                (2) No""");
+        String cake = InputCollector.promptForString("""
                 
                 ~ Would you like to have your yarn wound into a cake? ~
                 
-                Please enter 'y' for yes, or 'n' for no.
-                
                 - """);
+        return switch (cake.toLowerCase()) {
+            case "1", "yes", "y" -> true;
+            case "2", "no", "n" -> false;
+            default -> throw new IllegalStateException("Unexpected value: " + cake.toLowerCase());
+        };
     }
 
     public static String processColor() {
         View.displayMessageToUser("~~ Colors ~~");
         View.displayStringListAsTable(COLOR_LIST);
-        return InputCollector.promptForString("""
+        String color = InputCollector.promptForString("""
                 
                 ~ Which color would you like? ~
                 
                 - """);
-        // TODO: Need color list because user can select the color for each yarn
+        switch (color.toLowerCase()) {
+            case "1", "black" -> color = "Black";
+            case "2", "gray", "grey" -> color = "Gray";
+            case "3", "brown" -> color = "Brown";
+            case "4", "red" -> color = "Red";
+            case "5", "orange" -> color = "Orange";
+            case "6", "blue" -> color = "Blue";
+            case "7", "green" -> color = "Green";
+            case "8", "pink" -> color = "Pink";
+            case "9", "variegated" -> color = "Variegated";
+            default -> color = null;
+        }
+        return color;
     }
 
     public static String processTexture() {
         View.displayMessageToUser("~~ Textures ~~");
         View.displayStringListAsTable(TEXTURE_LIST);
-        return InputCollector.promptForString("""
-                
-                ~ Which texture would you like? ~
-                
-                - """);
-        // TODO: Need texture list because user can select the color for each yarn
+        String texture = InputCollector.promptForString("""
+            
+            ~ Which texture would you like? ~
+            
+            - """);
+        switch (texture.toLowerCase()) {
+            case "1", "tweed" -> texture = "Tweed";
+            case "2", "heather" -> texture = "Heather";
+            case "3", "metallic strand", "metallic" -> texture = "Metallic Strand";
+            case "4", "roving" -> texture = "Roving";
+            case "5", "hand-spun", "hand spun", "handspun" -> texture = "Hand-Spun";
+            case "6", "sequin" -> texture = "Sequin";
+            default -> texture = null;
+        }
+        return texture;
     }
 
     public static String processAccessory() {
