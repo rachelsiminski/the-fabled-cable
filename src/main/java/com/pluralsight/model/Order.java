@@ -68,6 +68,8 @@ public class Order {
 
     public void addItem(Object item) {
         items.add(item);
+        View.displayMessageToUser("\n");
+        InputCollector.pressEnterToContinue();
     }
 
     public void addFiberWash() {
@@ -78,6 +80,8 @@ public class Order {
         View.displayMessageToUser(fiberWash.getFiberWashSize());
         addItem(fiberWash);
         View.displayMessageToUser("Fiber wash added to order!");
+        View.displayMessageToUser("\n");
+        InputCollector.pressEnterToContinue();
     }
 
     public void addToolPouch() {
@@ -96,10 +100,14 @@ public class Order {
             }
             addItem(new ToolPouch(craft));
             View.displayMessageToUser("Tool pouch added to order!");
+            View.displayMessageToUser("\n");
+            InputCollector.pressEnterToContinue();
         }
     }
 
     public void checkout(Order order) {
         Processor.processCheckout(order);
+        View.displayMessageToUser("\n");
+        InputCollector.pressEnterToContinue();
     }
 }

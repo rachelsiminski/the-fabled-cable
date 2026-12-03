@@ -37,12 +37,15 @@ public class UserInterface {
                 }
                 default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
             }
+            View.displayMessageToUser("\n");
         } while (!choice.equals("0"));
     }
 
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
         View.displayKitBuildingScreen();
+        View.displayMessageToUser("\n");
         newOrder.buildKit();
+        InputCollector.pressEnterToContinue();
     }
 
 }
