@@ -22,4 +22,9 @@ public class ToolPouch extends Component {
     public BigDecimal getPrice() {
         return PRICE;
     }
+
+    @Override
+    public String toString() {
+        return "TEST";
+    }
 }

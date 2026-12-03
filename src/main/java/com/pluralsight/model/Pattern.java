@@ -33,4 +33,9 @@ public class Pattern extends Component {
             default -> BigDecimal.ZERO; // Error message??
         };
     }
+
+    @Override
+    public String toString() {
+        return "TEST";
+    }
 }

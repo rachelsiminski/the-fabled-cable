@@ -46,4 +46,9 @@ public class FiberWash extends Component {
             return BigDecimal.ZERO;
         }
     }
+
+    @Override
+    public String toString() {
+        return "TEST";
+    }
 }

@@ -38,4 +38,9 @@ public class Accessory extends Component {
             return BigDecimal.ZERO;
         }
     }
+
+    @Override
+    public String toString() {
+        return "TEST";
+    }
 }
