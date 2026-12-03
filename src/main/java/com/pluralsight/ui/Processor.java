@@ -283,7 +283,30 @@ public class Processor {
         return processCraft();
     }
 
+    public static String processFreebies() {
+        View.displayMessageToUser("~~ Complimentary Gifts ~~");
+        while (true) {
+            String freebie = InputCollector.promptForString("""
+                
+                ~ Would you like a free care card and sample fiber wash? ~
+                (1) Both
+                (2) Care instructions card
+                (3) Sample fiber wash
+                (4) Neither
+                
+                - """);
+            switch (freebie.toLowerCase()) {
+                case "1", "both" -> { return "Both"; }
+                case "2", "care card", "card" -> { return "Care Card"; }
+                case "3", "fiber wash", "sample" -> { return "Fiber Wash"; }
+                case "4", "neither", "none" -> { return "Neither"; }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
+    }
+
     public static void processCheckout(Order order) {
+        order.addFreebies();
         List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
         View.displayMessageToUser("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
         View.displayMessageToUser("  Order for " + order.getCustomerName() + "\n");

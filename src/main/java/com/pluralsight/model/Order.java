@@ -97,6 +97,17 @@ public class Order {
         InputCollector.pressEnterToContinue();
     }
 
+    public void addFreebies() {
+        String choice = Processor.processFreebies();
+        if (choice.equals("Both") || choice.equals("Care Card")) {
+            addItem(new Freebie("Care Instructions Card"));
+        }
+        if (choice.equals("Both") || choice.equals("Fiber Wash")) {
+            String scent = Processor.processGetFiberWashScent();
+            addItem(new Freebie("Sample " + scent + " fiber wash"));
+        }
+    }
+
     public void checkout(Order order) {
         Processor.processCheckout(order);
         View.displayMessageToUser("\n");
