@@ -157,4 +157,19 @@ public class Kit {
     public void addAccessory(Component object) {
         accessoryList.add(object);
     }
+
+    @Override
+    public String toString() {
+        return String.join(System.lineSeparator(),
+                "Kit",
+                String.format("    %-10s %s", "Craft:", craft),
+                String.format("    %-10s %s", "Accessory:", accessory),
+                String.format("    %-10s %s", "Size:", kitSize),
+                String.format("    %-10s %s", "Pattern:", pattern),
+                String.format("    %-10s %s", "Fiber:", fiber),
+                String.format("    %-10s %s", "Color:", color),
+                String.format("    %-10s %s", "Texture:", texture),
+                String.format("    %-10s %s", "Caked:", isCaked ? "Yes" : "No"),
+                String.format("    %-10s $%.2f", "Price:", getPrice()));
+    }
 }

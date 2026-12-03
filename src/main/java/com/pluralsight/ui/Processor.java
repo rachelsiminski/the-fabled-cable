@@ -118,7 +118,8 @@ public class Processor {
 
     public static Kit processBuildKit() {
         Kit kit = new Kit();
-        View.displayKitAsCard(kit);
+//        View.displayKitAsCard(kit);
+        kit.toString();
         return kit;
     }
 
@@ -163,14 +164,15 @@ public class Processor {
     }
 
     public static void processCheckout(Order order) {
-        List<String> itemsStrings = order.getItems().stream().map(String::valueOf).collect(Collectors.toList());
+        List<String> itemsStrings = new ArrayList<>();
+        itemsStrings = order.getItems().stream().map(Object::toString).toList();
         View.displayMessageToUser(order.getCustomerName());
         View.displayMessageToUser("");
+//        if (order.getItems().contains(order.getKit())) {
+//            View.displayKitAsCard(order.getKit());
+//        }
         View.displayStringListAsTable(itemsStrings);
         View.displayMessageToUser("");
-        if (order.getItems().contains(order.getKit())) {
-            View.displayKitAsCard(order.getKit());
-        }
 
         ReceiptWriter.saveReceipt(order);
     }
