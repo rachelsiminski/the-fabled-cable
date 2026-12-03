@@ -44,7 +44,7 @@ public class View {
                 (2) Add Fiber Wash
                 (3) Add Tool Pouch
                 (4) Checkout
-                (0) Cancel Order
+                (C) Cancel Order
                 
                 Enter your selection:
                 

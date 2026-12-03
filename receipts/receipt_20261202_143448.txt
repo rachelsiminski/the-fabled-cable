@@ -1,1 +1,0 @@
-r java.util.stream.ReferencePipeline$Head@17f052a3 7.00

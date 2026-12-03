@@ -72,23 +72,12 @@ public class Order {
 
     public void addFiberWash() {
         String scent = Processor.processGetFiberWashScent();
-        String fiberWashSize;
-        boolean containsFiberWash = false;
-        for (Object item : items) {
-            if (item instanceof FiberWash) {
-                containsFiberWash = true;
-            }
-            if (containsFiberWash) {
-                fiberWashSize = Processor.processGetFiberWashSize();
-            } else {
-                fiberWashSize = kit.getKitSize();
-            }
-            FiberWash fiberWash = new FiberWash(fiberWashSize, scent);
-            View.displayMessageToUser(fiberWash.getScent());
-            View.displayMessageToUser(fiberWash.getFiberWashSize());
-            addItem(fiberWash);
-            View.displayMessageToUser("Fiber wash added to order!");
-        }
+        String fiberWashSize = Processor.processGetFiberWashSize();
+        FiberWash fiberWash = new FiberWash(fiberWashSize, scent);
+        View.displayMessageToUser(fiberWash.getScent());
+        View.displayMessageToUser(fiberWash.getFiberWashSize());
+        addItem(fiberWash);
+        View.displayMessageToUser("Fiber wash added to order!");
     }
 
     public void addToolPouch() {
