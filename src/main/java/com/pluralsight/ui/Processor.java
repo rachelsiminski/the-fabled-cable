@@ -7,6 +7,7 @@ import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Processor {
     private static final List<Pattern> PATTERN_LIST = List.of(new Pattern("Hat", "Small"),
@@ -24,11 +25,12 @@ public class Processor {
     private static final List<String> SCENTS_LIST = List.of("Yuzu and Pine", "Peppermint",
             "Teakwood", "Lavender", "Eucalyptus", "Unscented");
     private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Sample", "Small", "Medium", "Large");
+    private static final List<String> FIBER_TYPE_LIST = List.of("Wool", "Cotton", "Acrylic", "Polyester");
 
     public static List<String> formatPatternsList() {
         List<String> patternInfoList = new ArrayList<>();
         for (Pattern pattern : PATTERN_LIST) {
-            patternInfoList.add(" ~ Name: " + pattern.getPatternName() +
+            patternInfoList.add("Name: " + pattern.getPatternName() +
                     ", Size: " + pattern.getPatternSize() + "\n");
         }
         return patternInfoList;
@@ -65,11 +67,20 @@ public class Processor {
     }
 
     public static String processFiber() {
-        return InputCollector.promptForString("""
+        View.displayMessageToUser("~~ Fiber ~~");
+        View.displayStringListAsTable(FIBER_TYPE_LIST);
+        String fiberType = InputCollector.promptForString("""
                 
                 ~ Which fiber would you like? ~
                 
                 - """);
+        switch (fiberType.toLowerCase()) {
+            case "1", "wool" -> fiberType = "Wool";
+            case "2", "cotton" -> fiberType = "Cotton";
+            case "3", "acrylic" -> fiberType = "Acrylic";
+            case "4", "polyester" -> fiberType = "Polyester";
+        }
+        return fiberType;
     }
 
     public static boolean processIsCaked() {
