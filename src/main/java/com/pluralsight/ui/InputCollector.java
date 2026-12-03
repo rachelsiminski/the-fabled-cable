@@ -35,13 +35,4 @@ public class InputCollector {
         }
         // TODO: Try/Catch?
     }
-
-    public static boolean promptForCake(String prompt) {
-        String userInput = promptForString(prompt);
-        return switch (userInput.toLowerCase()) {
-            case "y" -> true;
-            case "n" -> false;
-            default -> throw new IllegalStateException("Unexpected value: " + userInput.toLowerCase());
-        };
-    }
 }

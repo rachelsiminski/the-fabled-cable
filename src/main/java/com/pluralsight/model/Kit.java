@@ -21,8 +21,11 @@ public class Kit {
         this.accessoryList = new ArrayList<>();
         this.kitSize = Processor.processKitSize();
         this.craft = Processor.processCraft();
-        this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
-        accessoryList.add(this.accessory);
+        String accessoryName = Processor.processAccessory();
+        if (accessoryName != null) {
+            this.accessory = new Accessory(accessoryName, calculateAccessorySize());
+            accessoryList.add(this.accessory);
+        }
         this.pattern = Processor.processPattern();
         this.fiber = Processor.processFiber();
         this.color = Processor.processColor();

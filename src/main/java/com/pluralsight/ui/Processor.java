@@ -40,9 +40,8 @@ public class Processor {
         View.displayMessageToUser("~~ Craft ~~");
         return InputCollector.promptForString("""
                 
-                ~ Would you prefer knit or crochet? ~
-                
-                Please enter 'k' for knit or 'c' for crochet.
+                (1) Knit
+                (2) Crochet
                 
                 - """);
     }
@@ -147,22 +146,26 @@ public class Processor {
         View.displayMessageToUser("~~ Accessories ~~");
         View.displayStringListAsTable(ACCESSORY_LIST);
         View.displayMessageToUser("(N) None");
-        String accessoryName = InputCollector.promptForString("""
+        while (true) {
+            String input = InputCollector.promptForString("""
                 
                 ~ Which accessory would you like? ~
                 
                 - """);
-        switch (accessoryName.toLowerCase()) {
-            case "1", "knitting needles", "needles" -> accessoryName = "Knitting Needles";
-            case "2", "crochet hook", "hook" -> accessoryName = "Crochet Hook";
-            case "3", "stitch markers", "markers" -> accessoryName = "Stitch Markers";
-            case "4", "measuring tape" -> accessoryName = "Measuring Tape";
-            case "5", "needle caps", "caps" -> accessoryName = "Needle Caps";
-            case "6", "buttons" -> accessoryName = "Buttons";
-            case "n", "none" -> View.displayMessageToUser("No accessories added.");
-            default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list");
-        };
-        return accessoryName;
+            switch (input.toLowerCase()) {
+                case "1", "knitting needles", "needles" -> { return "Knitting Needles"; }
+                case "2", "crochet hook", "hook" -> { return "Crochet Hook"; }
+                case "3", "stitch markers", "markers" -> { return "Stitch Markers"; }
+                case "4", "measuring tape" -> { return "Measuring Tape"; }
+                case "5", "needle caps", "caps" -> { return "Needle Caps"; }
+                case "6", "buttons" -> { return "Buttons"; }
+                case "n", "none" -> {
+                    View.displayMessageToUser("No accessories added.\n");
+                    return null;
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static Kit processBuildKit() {
