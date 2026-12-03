@@ -49,16 +49,13 @@ public class Order {
     }
 
     private BigDecimal calculatePrice() {
-        // TODO #5: calculatePrice should calculate the total value of the items in items list and return the sum
         BigDecimal totalPrice = BigDecimal.ZERO;
         for (Object item : items) {
-            // if (item instanceof List<?>) {
-            // }
             if (item instanceof Component) {
                 totalPrice = totalPrice.add(((Component) item).getPrice());
             }
             if (item instanceof Kit) {
-                ((Kit) item).getPrice();
+                totalPrice = totalPrice.add(((Kit) item).getPrice());
             }
         }
         return totalPrice;
@@ -67,15 +64,13 @@ public class Order {
     public void addItem(Object item) {
         items.add(item);
         View.displayMessageToUser("\n");
-        InputCollector.pressEnterToContinue();
     }
 
     public void addFiberWash() {
         String scent = Processor.processGetFiberWashScent();
         String fiberWashSize = Processor.processGetFiberWashSize();
         FiberWash fiberWash = new FiberWash(fiberWashSize, scent);
-        View.displayMessageToUser(fiberWash.getScent());
-        View.displayMessageToUser(fiberWash.getFiberWashSize());
+        View.displayMessageToUser(fiberWash.toString());
         addItem(fiberWash);
         View.displayMessageToUser("Fiber wash added to order!");
         View.displayMessageToUser("\n");
@@ -83,24 +78,23 @@ public class Order {
     }
 
     public void addToolPouch() {
-        boolean choice = Processor.processAddToolPouch();
         String craft;
-        if (choice) {
-            if (items.contains(kit)) {
-                craft = kit.getCraft();
-            } else {
-                craft = Processor.processGetToolPouchCraft();
-                if (craft.equalsIgnoreCase("k")) {
-                    craft = "Knit";
-                } else if (craft.equalsIgnoreCase("c")) {
-                    craft = "Crochet";
-                }
+        if (items.contains(kit)) {
+            craft = kit.getCraft();
+        } else {
+            craft = Processor.processGetToolPouchCraft();
+            if (craft.equalsIgnoreCase("k")) {
+                craft = "Knit";
+            } else if (craft.equalsIgnoreCase("c")) {
+                craft = "Crochet";
             }
-            addItem(new ToolPouch(craft));
-            View.displayMessageToUser("Tool pouch added to order!");
-            View.displayMessageToUser("\n");
-            InputCollector.pressEnterToContinue();
         }
+        ToolPouch toolPouch = new ToolPouch(craft);
+        View.displayMessageToUser(toolPouch.toString());
+        addItem(toolPouch);
+        View.displayMessageToUser("Tool pouch added to order!");
+        View.displayMessageToUser("\n");
+        InputCollector.pressEnterToContinue();
     }
 
     public void checkout(Order order) {

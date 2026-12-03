@@ -1,0 +1,14 @@
+20261203_164737 1
+(1) Kit
+    Craft:     Crochet
+    Accessory: Large Measuring Tape  -  $5.00
+               Large Needle Caps  -  $5.00
+    Size:      Large
+    Pattern:   Sweater
+    Fiber:     Wool
+    Color:     Green
+    Texture:   Tweed
+    Caked:     Yes
+    Price:     $45.00
+
+ ~~ Order Total: $45.00

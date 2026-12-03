@@ -24,10 +24,8 @@ public class Kit {
         this.accessoryList = new ArrayList<>();
         this.kitSize = Processor.processKitSize();
         this.craft = Processor.processCraft();
-        String accessoryName = Processor.processAccessory();
-        if (accessoryName != null) {
-            this.accessory = new Accessory(accessoryName, calculateAccessorySize());
-            accessoryList.add(this.accessory);
+        for (String accessoryName : Processor.processAccessories()) {
+            accessoryList.add(new Accessory(accessoryName, calculateAccessorySize()));
         }
         this.pattern = Processor.processPattern();
         this.fiber = Processor.processFiber();
@@ -138,9 +136,9 @@ public class Kit {
 
     private String calculateAccessorySize() {
         return switch (getKitSize().toLowerCase()) {
-            case "small" -> "small";
-            case "medium" -> "medium";
-            case "large" -> "large";
+            case "small" -> "Small";
+            case "medium" -> "Medium";
+            case "large" -> "Large";
             default -> throw new IllegalStateException("Unexpected value: " + getKitSize());
         };
     }
@@ -149,12 +147,24 @@ public class Kit {
         accessoryList.add(object);
     }
 
+    private String formatAccessories() {
+        if (accessoryList.isEmpty()) {
+            return "None";
+        } else {
+            List<String> accessoryNames = new ArrayList<>();
+            for (Component accessory : accessoryList) {
+                accessoryNames.add(accessory.toString());
+            }
+            return String.join("\n               ", accessoryNames);
+        }
+    }
+
     @Override
     public String toString() {
         return String.join(System.lineSeparator(),
                 "Kit",
                 String.format("    %-10s %s", "Craft:", craft),
-                String.format("    %-10s %s", "Accessory:", accessory),
+                String.format("    %-10s %s", "Accessory:", formatAccessories()),
                 String.format("    %-10s %s", "Size:", kitSize),
                 String.format("    %-10s %s", "Pattern:", pattern),
                 String.format("    %-10s %s", "Fiber:", fiber),

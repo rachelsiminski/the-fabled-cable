@@ -35,4 +35,22 @@ public class InputCollector {
         }
         // TODO: Try/Catch?
     }
+
+    public static boolean promptForYesNo(String prompt) {
+        while (true) {
+            String userInput = promptForString(prompt).toLowerCase();
+            if (validateYesNoInput(userInput)) {
+                return userInput.equals("y");
+            }
+        }
+    }
+
+    private static boolean validateYesNoInput(String input) {
+        if (input.equals("y") || input.equals("n")) {
+            return true;
+        } else {
+            View.displayMessageToUser("Invalid selection, please enter 'y' for yes or 'n' for no.\n");
+            return false;
+        }
+    }
 }

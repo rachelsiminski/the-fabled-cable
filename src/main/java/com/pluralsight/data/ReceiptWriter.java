@@ -35,7 +35,7 @@ public class ReceiptWriter {
         for (Object item : items) {
             itemStrings.add(item.toString());
         }
-        return name + "\n" + formatStringListAsTable(itemStrings.stream().toList()) + " " + price;
+        return name + "\n" + formatStringListAsTable(itemStrings.stream().toList()) + "\n ~~ Order Total: $" + price;
     }
 
     public static String formatStringListAsTable(List<String> list) {

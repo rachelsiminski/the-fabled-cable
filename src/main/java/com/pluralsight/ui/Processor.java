@@ -188,6 +188,38 @@ public class Processor {
         }
     }
 
+    public static List<String> processAccessories() {
+        List<String> accessories = new ArrayList<>();
+        String accessory = processAccessory();
+        while (accessory != null) {
+            accessories.add(accessory);
+            if (!processAddAnotherAccessory()) {
+                break;
+            }
+            accessory = processAccessory();
+        }
+        return accessories;
+    }
+
+    public static boolean processAddAnotherAccessory() {
+        View.displayMessageToUser("""
+            ~~ Another Accessory ~~
+            (1) Yes
+            (2) No""");
+        while (true) {
+            String another = InputCollector.promptForString("""
+                
+                ~ Would you like to add another accessory? ~
+                
+                - """);
+            switch (another.toLowerCase()) {
+                case "1", "yes", "y" -> { return true; }
+                case "2", "no", "n" -> { return false; }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
+    }
+
     public static Kit processBuildKit() {
         Kit kit = new Kit();
         View.displayMessageToUser(kit.toString());
@@ -229,19 +261,19 @@ public class Processor {
         };
     }
 
-    public static boolean processAddToolPouch() {
+    public static String processAddToolPouch() {
         View.displayMessageToUser("~~ Tool Pouch ~~");
-        String userChoice = InputCollector.promptForString("""
+        String craft = InputCollector.promptForString("""
                 
-                ~ Would you like to add a tool pouch for $7.00? ~
-                
-                Please enter 'y' for yes, or 'n' for no
+                ~ Which tool pouch would you like to add ~
+                (1) Knit
+                (2) Crochet
                 
                 - """);
-        return switch (userChoice.toLowerCase()) {
-            case "y" -> true;
-            case "n" -> false;
-            default -> throw new IllegalStateException("Unexpected value: " + userChoice.toLowerCase());
+        return switch (craft.toLowerCase()) {
+            case "1", "k", "knit" -> "Knit";
+            case "2", "c", "crochet" -> "Crochet";
+            default -> throw new IllegalStateException("Unexpected value: " + craft.toLowerCase());
         };
     }
 
@@ -251,25 +283,29 @@ public class Processor {
 
     public static void processCheckout(Order order) {
         List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
-        View.displayMessageToUser(order.getCustomerName());
-        View.displayMessageToUser("");
+        View.displayMessageToUser("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+        View.displayMessageToUser("  Order for " + order.getCustomerName() + "\n");
+        View.displayMessageToUser("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n");
         View.displayStringListAsTable(itemsStrings);
         View.displayMessageToUser("");
+        View.displayMessageToUser(String.format("%n%s          $%.2f%n%n", "ORDER TOTAL", order.getTotalPrice()));
         String confirmation = InputCollector.promptForString("""
-                Confirm order: Enter 'y' to confirm or 'c' to cancel
+                
+                (1) Confirm Checkout
+                (2) Cancel Order
                 
                 - """);
 
-        if (confirmation.equalsIgnoreCase("y")) {
+        if (confirmation.equals("1")) {
             ReceiptWriter.saveReceipt(order);
             View.displayMessageToUser("""
-                    Order complete!
-                    Thank you for shopping with us today here at
-                    THE FABLED CABLE!
-                    
-                    """);
+
+                Order complete!
+                Thank you for shopping with us today here at
+                THE FABLED CABLE!
+                """);
         } else {
-            View.displayMessageToUser("Order cancelled");
+            View.displayMessageToUser("\nOrder cancelled.\n");
         }
     }
 }

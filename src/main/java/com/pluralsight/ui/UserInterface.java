@@ -30,7 +30,10 @@ public class UserInterface {
                 case "1" -> runKitBuildingScreen();
                 case "2" -> newOrder.addFiberWash();
                 case "3" -> newOrder.addToolPouch();
-                case "4" -> newOrder.checkout(newOrder);
+                case "4" -> {
+                    newOrder.checkout(newOrder);
+                    choice = "0";
+                }
                 case "0" -> {
                     newOrder = null;
                     View.displayMessageToUser("Order cancelled, returning to Home screen...");
@@ -41,7 +44,7 @@ public class UserInterface {
         } while (!choice.equals("0"));
     }
 
-    public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
+    public void runKitBuildingScreen() {
         View.displayKitBuildingScreen();
         View.displayMessageToUser("\n");
         newOrder.buildKit();
