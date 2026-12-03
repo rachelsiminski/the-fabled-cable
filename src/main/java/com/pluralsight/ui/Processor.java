@@ -107,16 +107,27 @@ public class Processor {
     public static String processAccessory() {
         View.displayMessageToUser("~~ Accessories ~~");
         View.displayStringListAsTable(ACCESSORY_LIST);
-        return InputCollector.promptForString("""
+        View.displayMessageToUser("(N) None");
+        String accessoryName = InputCollector.promptForString("""
                 
                 ~ Which accessory would you like? ~
                 
                 - """);
+        switch (accessoryName.toLowerCase()) {
+            case "1", "knitting needles", "needles" -> accessoryName = "Knitting Needles";
+            case "2", "crochet hook", "hook" -> accessoryName = "Crochet Hook";
+            case "3", "stitch markers", "markers" -> accessoryName = "Stitch Markers";
+            case "4", "measuring tape" -> accessoryName = "Measuring Tape";
+            case "5", "needle caps", "caps" -> accessoryName = "Needle Caps";
+            case "6", "buttons" -> accessoryName = "Buttons";
+            case "n", "none" -> View.displayMessageToUser("No accessories added.");
+            default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list");
+        };
+        return accessoryName;
     }
 
     public static Kit processBuildKit() {
         Kit kit = new Kit();
-//        View.displayKitAsCard(kit);
         kit.toString();
         return kit;
     }

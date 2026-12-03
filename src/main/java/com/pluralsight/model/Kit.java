@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Kit {
-    private List<Object> componentsList;
     private List<Component> accessoryList;
     private Accessory accessory;
     private String craft;
@@ -16,28 +15,19 @@ public class Kit {
     private String fiber;
     private String color;
     private String texture;
-    private BigDecimal price;
     private boolean isCaked;
 
     public Kit() {
-        this.componentsList = new ArrayList<>();
         this.accessoryList = new ArrayList<>();
         this.kitSize = Processor.processKitSize();
         this.craft = Processor.processCraft();
         this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
+        accessoryList.add(this.accessory);
         this.pattern = Processor.processPattern();
         this.fiber = Processor.processFiber();
         this.color = Processor.processColor();
         this.texture = Processor.processTexture();
         this.isCaked = Processor.processIsCaked();
-    }
-
-    public List<Object> getComponentsList() {
-        return componentsList;
-    }
-
-    public void setComponentsList(List<Object> componentsList) {
-        this.componentsList = componentsList;
     }
 
     public List<Component> getAccessoryList() {
@@ -49,6 +39,11 @@ public class Kit {
     }
 
     public String getCraft() {
+        if (craft.equalsIgnoreCase("k")) {
+            craft = "Knit";
+        } else if (craft.equalsIgnoreCase("c")) {
+            craft = "Crochet";
+        }
         return craft;
     }
 
@@ -62,6 +57,7 @@ public class Kit {
 
     public void setAccessory(Accessory accessory) {
         this.accessory = new Accessory(Processor.processAccessory(), calculateAccessorySize());
+        accessoryList.add(this.accessory);
     }
 
     public String getKitSize() {
@@ -117,20 +113,7 @@ public class Kit {
     }
 
     private BigDecimal calculateKitPrice() {
-        return calculateComponentsPrice().add(calculateAccessoriesPrice());
-    }
-
-    private BigDecimal calculateComponentsPrice() {
-        BigDecimal componentsPrice = BigDecimal.ZERO;
-        for (Object component : getComponentsList()) {
-            if (component instanceof Component) {
-                componentsPrice = componentsPrice.add(((Component) component).getPrice());
-            }
-            if (component instanceof List<?>) {
-                componentsPrice = componentsPrice.add(calculateAccessoriesPrice());
-            }
-        }
-        return componentsPrice;
+        return calculateAccessoriesPrice();
     }
 
     private BigDecimal calculateAccessoriesPrice() {
@@ -148,10 +131,6 @@ public class Kit {
             case "large" -> "large";
             default -> throw new IllegalStateException("Unexpected value: " + getKitSize());
         };
-    }
-
-    public void addComponent(Object object) {
-        componentsList.add(object);
     }
 
     public void addAccessory(Component object) {

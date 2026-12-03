@@ -11,6 +11,7 @@ public class UserInterface {
         do {
             View.displayHomeScreen();
             userChoice = InputCollector.promptForString();
+            View.displayMessageToUser("\n");
             switch (userChoice) {
                 case "1" -> runOrderScreen();
                 case "0" -> View.displayMessageToUser("Thank you for joining us today!\nSee you next time!");
