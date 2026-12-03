@@ -145,9 +145,10 @@ public class Order {
         }
     }
 
-    public void checkout(Order order) {
-        Processor.processCheckout(order);
+    public boolean checkout(Order order) {
+        boolean finished = Processor.processCheckout(order);
         View.displayMessageToUser("\n");
         InputCollector.pressEnterToContinue();
+        return finished;
     }
 }

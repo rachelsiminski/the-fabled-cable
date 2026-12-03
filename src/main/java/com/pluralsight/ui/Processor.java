@@ -414,7 +414,11 @@ public class Processor {
         return processCraft();
     }
 
-    public static void processCheckout(Order order) {
+    public static boolean processCheckout(Order order) {
+        if (order.getItems().isEmpty()) {
+            View.displayMessageToUser("\nYour order is empty! Add something before checking out.\n");
+            return false;
+        }
         order.addFreebies();
         List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
         View.displayMessageToUser("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -423,23 +427,28 @@ public class Processor {
         View.displayStringListAsTable(itemsStrings);
         View.displayMessageToUser("");
         View.displayMessageToUser(String.format("%n%s          $%.2f%n%n", "ORDER TOTAL", order.getTotalPrice()));
-        String confirmation = InputCollector.promptForString("""
-                
-                (1) Confirm Checkout
-                (2) Cancel Order
-                
-                - """);
-
-        if (confirmation.equals("1")) {
-            ReceiptWriter.saveReceipt(order);
-            View.displayMessageToUser("""
-
-                Order complete!
-                Thank you for shopping with us today here at
-                THE FABLED CABLE!
-                """);
-        } else {
-            View.displayMessageToUser("\nOrder cancelled.\n");
+        while (true) {
+            String confirmation = InputCollector.promptForString("""
+                    
+                    (1) Confirm Checkout
+                    (2) Cancel Order
+                    
+                    - """);
+            if (confirmation.equals("1")) {
+                ReceiptWriter.saveReceipt(order);
+                View.displayMessageToUser("""
+                        
+                        Order complete!
+                        Thank you for shopping with us today here at
+                        THE FABLED CABLE!
+                        """);
+                return true;
+            } else if (confirmation.equals("2")) {
+                View.displayMessageToUser("\nOrder cancelled.\n");
+                return true;
+            } else {
+                View.displayMessageToUser("Invalid selection, please enter 1 to confirm or 2 to cancel.\n");
+            }
         }
     }
 }
