@@ -41,6 +41,6 @@ public class Accessory extends Component {
 
     @Override
     public String toString() {
-        return "TEST";
+        return getAccessorySize() + " " + getAccessoryName() + "  -  $" + getPrice();
     }
 }

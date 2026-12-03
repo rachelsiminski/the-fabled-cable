@@ -36,6 +36,6 @@ public class Pattern extends Component {
 
     @Override
     public String toString() {
-        return "TEST";
+        return getPatternSize() + " " + getPatternName() + "  -  $" + getPrice();
     }
 }

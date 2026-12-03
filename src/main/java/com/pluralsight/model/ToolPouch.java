@@ -25,6 +25,6 @@ public class ToolPouch extends Component {
 
     @Override
     public String toString() {
-        return "TEST";
+        return getCraft() + " pouch  -  $" + getPrice();
     }
 }

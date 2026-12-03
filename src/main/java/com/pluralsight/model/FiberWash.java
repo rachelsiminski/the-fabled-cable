@@ -49,6 +49,6 @@ public class FiberWash extends Component {
 
     @Override
     public String toString() {
-        return "TEST";
+        return getFiberWashSize() + " " + getScent() + " fiber wash  -  $" + getPrice();
     }
 }
