@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Kit {
+    private static final BigDecimal SMALL_PRICE = new BigDecimal("10.00");
+    private static final BigDecimal MEDIUM_PRICE = new BigDecimal("20.00");
+    private static final BigDecimal LARGE_PRICE = new BigDecimal("35.00");
     private List<Component> accessoryList;
     private Accessory accessory;
     private String craft;
@@ -116,7 +119,13 @@ public class Kit {
     }
 
     private BigDecimal calculateKitPrice() {
-        return calculateAccessoriesPrice();
+        BigDecimal kitPrice = switch (kitSize.toLowerCase()) {
+            case "small" -> SMALL_PRICE;
+            case "medium" -> MEDIUM_PRICE;
+            case "large" -> LARGE_PRICE;
+            default -> throw new IllegalStateException("Unexpected value: " + kitSize.toLowerCase());
+        };
+        return kitPrice.add(calculateAccessoriesPrice());
     }
 
     private BigDecimal calculateAccessoriesPrice() {

@@ -7,7 +7,6 @@ import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class Processor {
     private static final List<Pattern> PATTERN_LIST = List.of(new Pattern("Hat", "Small"),
@@ -26,6 +25,7 @@ public class Processor {
             "Teakwood", "Lavender", "Eucalyptus", "Unscented");
     private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Sample", "Small", "Medium", "Large");
     private static final List<String> FIBER_TYPE_LIST = List.of("Wool", "Cotton", "Acrylic", "Polyester");
+    private static final List<String> SIZE_LIST = List.of("Small", "Medium", "Large");
 
     public static List<String> formatPatternsList() {
         List<String> patternInfoList = new ArrayList<>();
@@ -38,20 +38,32 @@ public class Processor {
 
     public static String processCraft() {
         View.displayMessageToUser("~~ Craft ~~");
-        return InputCollector.promptForString("""
+        String craft = InputCollector.promptForString("""
                 
                 (1) Knit
                 (2) Crochet
                 
                 - """);
+        return switch (craft.toLowerCase()) {
+            case "1", "k", "knit" -> "Knit";
+            case "2", "c", "crochet" -> "Crochet";
+            default -> throw new IllegalStateException("Unexpected value: " + craft.toLowerCase());
+        };
     }
 
     public static String processKitSize() {
-        return InputCollector.promptForString("""
+        View.displayMessageToUser("~~ Size ~~");
+        View.displayStringListAsTable(SIZE_LIST);
+        String size = InputCollector.promptForString("""
                 ~ Which kit size would you like? ~
-                Small, Medium, Large
                 
                 - """);
+        return switch (size.toLowerCase()) {
+            case "1", "s", "small" -> "Small";
+            case "2", "m", "medium" -> "Medium";
+            case "3", "l", "large" -> "Large";
+            default -> throw new IllegalStateException("Unexpected value: " + size.toLowerCase());
+        };
     }
 
     public static String processPattern() {
@@ -62,7 +74,15 @@ public class Processor {
                 ~ Which pattern would you like? ~
                 
                 - """);
-        return pattern;
+        return switch (pattern.toLowerCase()) {
+            case "1", "hat" -> PATTERN_LIST.get(0).getPatternName();
+            case "2", "scarf" -> PATTERN_LIST.get(1).getPatternName();
+            case "3", "amigurumi" -> PATTERN_LIST.get(2).getPatternName();
+            case "4", "rug" -> PATTERN_LIST.get(3).getPatternName();
+            case "5", "blanket" -> PATTERN_LIST.get(4).getPatternName();
+            case "6", "sweater" -> PATTERN_LIST.get(5).getPatternName();
+            default -> throw new IllegalStateException("Unexpected value: " + pattern.toLowerCase());
+        };
     }
 
     public static String processFiber() {
@@ -170,7 +190,7 @@ public class Processor {
 
     public static Kit processBuildKit() {
         Kit kit = new Kit();
-        kit.toString();
+        View.displayMessageToUser(kit.toString());
         return kit;
     }
 
