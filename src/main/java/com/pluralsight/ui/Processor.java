@@ -39,68 +39,107 @@ public class Processor {
 
     public static String processCraft() {
         View.displayMessageToUser("~~ Craft ~~");
-        String craft = InputCollector.promptForString("""
+        while (true) {
+            String craft = InputCollector.promptForString("""
                 
                 (1) Knit
                 (2) Crochet
                 
                 - """);
-        return switch (craft.toLowerCase()) {
-            case "1", "k", "knit" -> "Knit";
-            case "2", "c", "crochet" -> "Crochet";
-            default -> throw new IllegalStateException("Unexpected value: " + craft.toLowerCase());
-        };
+            switch (craft.toLowerCase()) {
+                case "1", "k", "knit" -> {
+                    return "Knit";
+                }
+                case "2", "c", "crochet" -> {
+                    return "Crochet";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processKitSize() {
         View.displayMessageToUser("~~ Size ~~");
         View.displayStringListAsTable(SIZE_LIST);
-        String size = InputCollector.promptForString("""
+        while (true) {
+            String size = InputCollector.promptForString("""
+                
                 ~ Which kit size would you like? ~
                 
                 - """);
-        return switch (size.toLowerCase()) {
-            case "1", "s", "small" -> "Small";
-            case "2", "m", "medium" -> "Medium";
-            case "3", "l", "large" -> "Large";
-            default -> throw new IllegalStateException("Unexpected value: " + size.toLowerCase());
-        };
+            switch (size.toLowerCase()) {
+                case "1", "s", "small" -> {
+                    return "Small";
+                }
+                case "2", "m", "medium" -> {
+                    return "Medium";
+                }
+                case "3", "l", "large" -> {
+                    return "Large";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processPattern() {
         View.displayMessageToUser("~~ Patterns ~~");
         View.displayStringListAsTable(formatPatternsList());
-        String pattern = InputCollector.promptForString("""
+        while (true) {
+            String pattern = InputCollector.promptForString("""
                 
                 ~ Which pattern would you like? ~
                 
                 - """);
-        return switch (pattern.toLowerCase()) {
-            case "1", "hat" -> PATTERN_LIST.get(0).getPatternName();
-            case "2", "scarf" -> PATTERN_LIST.get(1).getPatternName();
-            case "3", "amigurumi" -> PATTERN_LIST.get(2).getPatternName();
-            case "4", "rug" -> PATTERN_LIST.get(3).getPatternName();
-            case "5", "blanket" -> PATTERN_LIST.get(4).getPatternName();
-            case "6", "sweater" -> PATTERN_LIST.get(5).getPatternName();
-            default -> throw new IllegalStateException("Unexpected value: " + pattern.toLowerCase());
-        };
+            switch (pattern.toLowerCase()) {
+                case "1", "hat" -> {
+                    return PATTERN_LIST.get(0).getPatternName();
+                }
+                case "2", "scarf" -> {
+                    return PATTERN_LIST.get(1).getPatternName();
+                }
+                case "3", "amigurumi" -> {
+                    return PATTERN_LIST.get(2).getPatternName();
+                }
+                case "4", "rug" -> {
+                    return PATTERN_LIST.get(3).getPatternName();
+                }
+                case "5", "blanket" -> {
+                    return PATTERN_LIST.get(4).getPatternName();
+                }
+                case "6", "sweater" -> {
+                    return PATTERN_LIST.get(5).getPatternName();
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processFiber() {
         View.displayMessageToUser("~~ Fiber ~~");
         View.displayStringListAsTable(FIBER_TYPE_LIST);
-        String fiberType = InputCollector.promptForString("""
-                
-                ~ Which fiber would you like? ~
-                
-                - """);
-        switch (fiberType.toLowerCase()) {
-            case "1", "wool" -> fiberType = "Wool";
-            case "2", "cotton" -> fiberType = "Cotton";
-            case "3", "acrylic" -> fiberType = "Acrylic";
-            case "4", "polyester" -> fiberType = "Polyester";
+        while (true) {
+            String fiberType = InputCollector.promptForString("""
+                    
+                    ~ Which fiber would you like? ~
+                    
+                    - """);
+            switch (fiberType.toLowerCase()) {
+                case "1", "wool" -> {
+                    return "Wool";
+                }
+                case "2", "cotton" -> {
+                    return "Cotton";
+                }
+                case "3", "acrylic" -> {
+                    return "Acrylic";
+                }
+                case "4", "polyester" -> {
+                    return "Polyester";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
         }
-        return fiberType;
     }
 
     public static boolean processIsCaked() {
@@ -108,59 +147,85 @@ public class Processor {
                 ~~ Cake ~~
                 (1) Yes
                 (2) No""");
-        String cake = InputCollector.promptForString("""
-                
-                ~ Would you like to have your yarn wound into a cake? ~
-                
-                - """);
-        return switch (cake.toLowerCase()) {
-            case "1", "yes", "y" -> true;
-            case "2", "no", "n" -> false;
-            default -> throw new IllegalStateException("Unexpected value: " + cake.toLowerCase());
-        };
+        while (true) {
+            String cake = InputCollector.promptForString("""
+                    
+                    ~ Would you like to have your yarn wound into a cake? ~
+                    
+                    - """);
+            switch (cake.toLowerCase()) {
+                case "1", "yes", "y" -> {
+                    return true;
+                }
+                case "2", "no", "n" -> {
+                    return false;
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processColor() {
         View.displayMessageToUser("~~ Colors ~~");
         View.displayStringListAsTable(COLOR_LIST);
-        String color = InputCollector.promptForString("""
-                
-                ~ Which color would you like? ~
-                
-                - """);
-        switch (color.toLowerCase()) {
-            case "1", "black" -> color = "Black";
-            case "2", "gray", "grey" -> color = "Gray";
-            case "3", "brown" -> color = "Brown";
-            case "4", "red" -> color = "Red";
-            case "5", "orange" -> color = "Orange";
-            case "6", "blue" -> color = "Blue";
-            case "7", "green" -> color = "Green";
-            case "8", "pink" -> color = "Pink";
-            case "9", "variegated" -> color = "Variegated";
-            default -> color = null;
+        while (true) {
+            String color = InputCollector.promptForString("""
+                    
+                    ~ Which color would you like? ~
+                    
+                    - """);
+            switch (color.toLowerCase()) {
+                case "1", "black" -> {
+                    return "Black";
+                }
+                case "2", "gray", "grey" -> {
+                    return "Gray";
+                }
+                case "3", "brown" -> {
+                    return "Brown";
+                }
+                case "4", "red" -> {
+                    return "Red";
+                }
+                case "5", "orange" -> {
+                    return "Orange";
+                }
+                case "6", "blue" -> {
+                    return "Blue";
+                }
+                case "7", "green" -> {
+                    return "Green";
+                }
+                case "8", "pink" -> {
+                    return "Pink";
+                }
+                case "9", "variegated" -> {
+                    return "Variegated";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
         }
-        return color;
     }
 
     public static String processTexture() {
         View.displayMessageToUser("~~ Textures ~~");
         View.displayStringListAsTable(TEXTURE_LIST);
-        String texture = InputCollector.promptForString("""
-            
-            ~ Which texture would you like? ~
-            
-            - """);
-        switch (texture.toLowerCase()) {
-            case "1", "tweed" -> texture = "Tweed";
-            case "2", "heather" -> texture = "Heather";
-            case "3", "metallic strand", "metallic" -> texture = "Metallic Strand";
-            case "4", "roving" -> texture = "Roving";
-            case "5", "hand-spun", "hand spun", "handspun" -> texture = "Hand-Spun";
-            case "6", "sequin" -> texture = "Sequin";
-            default -> texture = null;
+        while (true) {
+            String texture = InputCollector.promptForString("""
+                    
+                    ~ Which texture would you like? ~
+                    
+                    - """);
+            switch (texture.toLowerCase()) {
+                case "1", "tweed" -> { return "Tweed"; }
+                case "2", "heather" -> { return "Heather"; }
+                case "3", "metallic strand", "metallic" -> { return "Metallic Strand"; }
+                case "4", "roving" -> { return "Roving"; }
+                case "5", "hand-spun", "hand spun", "handspun" -> { return "Hand-Spun"; }
+                case "6", "sequin" -> { return "Sequin"; }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
         }
-        return texture;
     }
 
     public static String processAccessory() {
@@ -230,20 +295,34 @@ public class Processor {
     public static String processGetFiberWashScent() {
         View.displayMessageToUser("~~ Fiber Washes ~~");
         View.displayStringListAsTable(SCENTS_LIST);
-        String scent = InputCollector.promptForString("""
-            
-            ~ Which scent would you like? ~
-            
-            - """);
-        return switch (scent.toLowerCase()) {
-            case "1", "yuzu and pine", "yuzu", "pine" -> "Yuzu and Pine";
-            case "2", "peppermint" -> "Peppermint";
-            case "3", "teakwood", "teak" -> "Teakwood";
-            case "4", "lavender" -> "Lavender";
-            case "5", "eucalyptus" -> "Eucalyptus";
-            case "6", "unscented", "none" -> "Unscented";
-            default -> throw new IllegalStateException("Unexpected value: " + scent.toLowerCase());
-        };
+        while (true) {
+            String scent = InputCollector.promptForString("""
+                    
+                    ~ Which scent would you like? ~
+                    
+                    - """);
+            switch (scent.toLowerCase()) {
+                case "1", "yuzu and pine", "yuzu", "pine" -> {
+                    return "Yuzu and Pine";
+                }
+                case "2", "peppermint" -> {
+                    return "Peppermint";
+                }
+                case "3", "teakwood", "teak" -> {
+                    return "Teakwood";
+                }
+                case "4", "lavender" -> {
+                    return "Lavender";
+                }
+                case "5", "eucalyptus" -> {
+                    return "Eucalyptus";
+                }
+                case "6", "unscented", "none" -> {
+                    return "Unscented";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processGetFiberWashSize() {
@@ -266,18 +345,24 @@ public class Processor {
 
     public static String processAddToolPouch() {
         View.displayMessageToUser("~~ Tool Pouch ~~");
-        String craft = InputCollector.promptForString("""
+        while (true) {
+            String craft = InputCollector.promptForString("""
                 
                 ~ Which tool pouch would you like to add ~
                 (1) Knit
                 (2) Crochet
                 
                 - """);
-        return switch (craft.toLowerCase()) {
-            case "1", "k", "knit" -> "Knit";
-            case "2", "c", "crochet" -> "Crochet";
-            default -> throw new IllegalStateException("Unexpected value: " + craft.toLowerCase());
-        };
+            switch (craft.toLowerCase()) {
+                case "1", "k", "knit" -> {
+                    return "Knit";
+                }
+                case "2", "c", "crochet" -> {
+                    return "Crochet";
+                }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processGetToolPouchCraft() {
