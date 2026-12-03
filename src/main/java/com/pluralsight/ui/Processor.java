@@ -197,21 +197,36 @@ public class Processor {
     public static String processGetFiberWashScent() {
         View.displayMessageToUser("~~ Fiber Washes ~~");
         View.displayStringListAsTable(SCENTS_LIST);
-        return InputCollector.promptForString("""
-                
-                ~ Which scent would you like? ~
-                
-                - """);
+        String scent = InputCollector.promptForString("""
+            
+            ~ Which scent would you like? ~
+            
+            - """);
+        return switch (scent.toLowerCase()) {
+            case "1", "yuzu and pine", "yuzu", "pine" -> "Yuzu and Pine";
+            case "2", "peppermint" -> "Peppermint";
+            case "3", "teakwood", "teak" -> "Teakwood";
+            case "4", "lavender" -> "Lavender";
+            case "5", "eucalyptus" -> "Eucalyptus";
+            case "6", "unscented", "none" -> "Unscented";
+            default -> throw new IllegalStateException("Unexpected value: " + scent.toLowerCase());
+        };
     }
 
     public static String processGetFiberWashSize() {
         View.displayMessageToUser("~ Size ~");
         View.displayStringListAsTable(FIBER_WASH_SIZE_LIST);
-        return InputCollector.promptForString("""
-                
-                ~ Which size would you like? ~
-                
-                - """);
+        String size = InputCollector.promptForString("""
+            
+            ~ Which size would you like? ~
+            
+            - """);
+        return switch (size.toLowerCase()) {
+            case "1", "s", "small" -> "Small";
+            case "2", "m", "medium" -> "Medium";
+            case "3", "l", "large" -> "Large";
+            default -> throw new IllegalStateException("Unexpected value: " + size.toLowerCase());
+        };
     }
 
     public static boolean processAddToolPouch() {
