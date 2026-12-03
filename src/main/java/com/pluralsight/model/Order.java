@@ -42,6 +42,43 @@ public class Order {
     public void buildKit() {
         kit = Processor.processBuildKit();
         addItem(kit);
+        if (discountExistingClass()) {
+            View.displayMessageToUser("20% Kit and Class Bundle discount applied to Crafting Class!\n");
+        } else {
+            addCraftingClass();
+        }
+    }
+
+    private boolean discountExistingClass() {
+        boolean discounted = false;
+        for (Object item : items) {
+            if (item instanceof CraftingClass) {
+                CraftingClass craftingClass = (CraftingClass) item;
+                if (!craftingClass.isBundled() && craftingClass.getCraft().equals(kit.getCraft())) {
+                    craftingClass.setBundled(true);
+                    discounted = true;
+                    break;
+                }
+            }
+        }
+        return discounted;
+    }
+
+    public void addCraftingClass() {
+        String craft;
+        boolean bundled;
+        if (items.contains(kit)) {
+            craft = kit.getCraft();
+            bundled = true;
+        } else {
+            craft = Processor.processGetCraftingClassCraft();
+            bundled = false;
+        }
+        CraftingClass craftingClass = new CraftingClass(craft, bundled);
+        if (Processor.processAddCraftingClass(craft, craftingClass.getPrice())) {
+            addItem(craftingClass);
+            View.displayMessageToUser("Crafting class added to order!\n");
+        }
     }
 
     public BigDecimal getTotalPrice() {

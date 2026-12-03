@@ -30,7 +30,8 @@ public class UserInterface {
                 case "1" -> runKitBuildingScreen();
                 case "2" -> newOrder.addFiberWash();
                 case "3" -> newOrder.addToolPouch();
-                case "4" -> {
+                case "4" -> newOrder.addCraftingClass();
+                case "5" -> {
                     newOrder.checkout(newOrder);
                     choice = "0";
                 }

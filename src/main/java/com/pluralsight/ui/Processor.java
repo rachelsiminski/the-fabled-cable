@@ -5,6 +5,7 @@ import com.pluralsight.model.Kit;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -303,6 +304,29 @@ public class Processor {
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
+    }
+
+    public static boolean processAddCraftingClass(String craft, BigDecimal price) {
+        View.displayMessageToUser("~~ Crafting Class ~~\n");
+        View.displayMessageToUser("Learn to " + craft.toLowerCase() + " with a beginner class for $" + price + "!\n");
+        while (true) {
+            String choice = InputCollector.promptForString("""
+                
+                ~ Would you like to add the class to your order? ~
+                (1) Yes
+                (2) No
+                
+                - """);
+            switch (choice.toLowerCase()) {
+                case "1", "yes", "y" -> { return true; }
+                case "2", "no", "n" -> { return false; }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
+    }
+
+    public static String processGetCraftingClassCraft() {
+        return processCraft();
     }
 
     public static void processCheckout(Order order) {

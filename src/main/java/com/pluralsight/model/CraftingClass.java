@@ -17,6 +17,14 @@ public class CraftingClass extends Component {
         return craft;
     }
 
+    public boolean isBundled() {
+        return bundled;
+    }
+
+    public void setBundled(boolean bundled) {
+        this.bundled = bundled;
+    }
+
     @Override
     public BigDecimal getPrice() {
         if (bundled) {

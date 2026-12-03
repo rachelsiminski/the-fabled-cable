@@ -42,7 +42,8 @@ public class View {
                 (1) Build New Kit
                 (2) Add Fiber Wash
                 (3) Add Tool Pouch
-                (4) Checkout
+                (4) Add Crafting Class
+                (5) Checkout
                 (0) Cancel Order
                 
                 Enter your selection:
@@ -63,9 +64,7 @@ public class View {
                 (7) Select Accessories
                 (8) Cake It?
                 
-                Enter your selections for each step:
-                
-                - """);
+                Enter your selections for each step:""");
     }
 
     public static void displayStringListAsTable(List<String> list) {
