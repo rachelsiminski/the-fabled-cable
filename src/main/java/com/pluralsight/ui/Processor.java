@@ -1,14 +1,12 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.data.ReceiptWriter;
-import com.pluralsight.model.Accessory;
 import com.pluralsight.model.Kit;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Processor {
     private static final List<Pattern> PATTERN_LIST = List.of(new Pattern("Hat", "Small"),
@@ -164,16 +162,26 @@ public class Processor {
     }
 
     public static void processCheckout(Order order) {
-        List<String> itemsStrings = new ArrayList<>();
-        itemsStrings = order.getItems().stream().map(Object::toString).toList();
+        List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
         View.displayMessageToUser(order.getCustomerName());
         View.displayMessageToUser("");
-//        if (order.getItems().contains(order.getKit())) {
-//            View.displayKitAsCard(order.getKit());
-//        }
         View.displayStringListAsTable(itemsStrings);
         View.displayMessageToUser("");
+        String confirmation = InputCollector.promptForString("""
+                Confirm order: Enter 'y' to confirm or 'c' to cancel
+                
+                - """);
 
-        ReceiptWriter.saveReceipt(order);
+        if (confirmation.equalsIgnoreCase("y")) {
+            ReceiptWriter.saveReceipt(order);
+            View.displayMessageToUser("""
+                    Order complete!
+                    Thank you for shopping with us today here at
+                    THE FABLED CABLE!
+                    
+                    """);
+        } else {
+            View.displayMessageToUser("Order cancelled");
+        }
     }
 }
