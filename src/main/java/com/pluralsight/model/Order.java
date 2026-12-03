@@ -88,6 +88,11 @@ public class Order {
                 craft = kit.getCraft();
             } else {
                 craft = Processor.processGetToolPouchCraft();
+                if (craft.equalsIgnoreCase("k")) {
+                    craft = "Knit";
+                } else if (craft.equalsIgnoreCase("c")) {
+                    craft = "Crochet";
+                }
             }
             addItem(new ToolPouch(craft));
             View.displayMessageToUser("Tool pouch added to order!");
