@@ -22,8 +22,7 @@ public class View {
     }
 
     public static void displayHomeScreen() {
-        displayBanner();
-        System.out.print("""
+        System.out.println("""
                 ~~~~ Welcome to The Fabled Cable ~~~~
                 
                 
@@ -37,14 +36,14 @@ public class View {
     }
 
     public static void displayOrderScreen() {
-        System.out.print("""
+        System.out.println("""
                 
                 ~~ New Order ~~
                 (1) Build New Kit
                 (2) Add Fiber Wash
                 (3) Add Tool Pouch
                 (4) Checkout
-                (C) Cancel Order
+                (0) Cancel Order
                 
                 Enter your selection:
                 
@@ -52,7 +51,7 @@ public class View {
     }
 
     public static void displayKitBuildingScreen() {
-        System.out.print("""
+        System.out.println("""
                 
                 ~~ Kit Builder ~~
                 (1) Select Size

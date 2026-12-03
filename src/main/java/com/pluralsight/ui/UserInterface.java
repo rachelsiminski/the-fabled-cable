@@ -21,18 +21,23 @@ public class UserInterface {
 
     public void runOrderScreen() {
         newOrder = new Order(InputCollector.promptForString("Enter your name: \n\n- "));
+        String choice;
         do {
             View.displayOrderScreen();
-            userChoice = InputCollector.promptForString();
-            switch (userChoice) {
+            choice = InputCollector.promptForString();
+            switch (choice) {
                 case "1" -> runKitBuildingScreen();
                 case "2" -> newOrder.addFiberWash();
                 case "3" -> newOrder.addToolPouch();
                 case "4" -> newOrder.checkout(newOrder);
-                case "C", "c" -> View.displayMessageToUser("Order cancelled, returning to Home screen...");
+                case "0" -> {
+                    newOrder = null;
+                    View.displayMessageToUser("Order cancelled, returning to Home screen...");
+//                    return;
+                }
                 default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
             }
-        } while (!userChoice.equals("0"));
+        } while (!choice.equals("0"));
     }
 
     public void runKitBuildingScreen() { // I don't like this method right now, but I'll come back to it
