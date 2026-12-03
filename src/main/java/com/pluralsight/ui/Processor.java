@@ -23,7 +23,7 @@ public class Processor {
             "Stitch markers", "Measuring tape", "Needle caps", "Buttons");
     private static final List<String> SCENTS_LIST = List.of("Yuzu and Pine", "Peppermint",
             "Teakwood", "Lavender", "Eucalyptus", "Unscented");
-    private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Sample", "Small", "Medium", "Large");
+    private static final List<String> FIBER_WASH_SIZE_LIST = List.of("Small", "Medium", "Large");
     private static final List<String> FIBER_TYPE_LIST = List.of("Wool", "Cotton", "Acrylic", "Polyester");
     private static final List<String> SIZE_LIST = List.of("Small", "Medium", "Large");
 
@@ -248,17 +248,19 @@ public class Processor {
     public static String processGetFiberWashSize() {
         View.displayMessageToUser("~ Size ~");
         View.displayStringListAsTable(FIBER_WASH_SIZE_LIST);
-        String size = InputCollector.promptForString("""
-            
-            ~ Which size would you like? ~
-            
-            - """);
-        return switch (size.toLowerCase()) {
-            case "1", "s", "small" -> "Small";
-            case "2", "m", "medium" -> "Medium";
-            case "3", "l", "large" -> "Large";
-            default -> throw new IllegalStateException("Unexpected value: " + size.toLowerCase());
-        };
+        while (true) {
+            String size = InputCollector.promptForString("""
+                
+                ~ Which size would you like? ~
+                
+                - """);
+            switch (size.toLowerCase()) {
+                case "1", "s", "small" -> { return "Small"; }
+                case "2", "m", "medium" -> { return "Medium"; }
+                case "3", "l", "large" -> { return "Large"; }
+                default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
+            }
+        }
     }
 
     public static String processAddToolPouch() {
