@@ -34,7 +34,6 @@ public class UserInterface {
                 case "0" -> {
                     newOrder = null;
                     View.displayMessageToUser("Order cancelled, returning to Home screen...");
-//                    return;
                 }
                 default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
             }
@@ -46,7 +45,6 @@ public class UserInterface {
         View.displayKitBuildingScreen();
         View.displayMessageToUser("\n");
         newOrder.buildKit();
-        InputCollector.pressEnterToContinue();
     }
 
 }

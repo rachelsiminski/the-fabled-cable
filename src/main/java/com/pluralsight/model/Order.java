@@ -42,8 +42,6 @@ public class Order {
     public void buildKit() {
         kit = Processor.processBuildKit();
         addItem(kit);
-
-        InputCollector.pressEnterToContinue();
     }
 
     public BigDecimal getTotalPrice() {
