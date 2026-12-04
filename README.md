@@ -108,3 +108,4 @@ public static boolean processCheckout(Order order) {
 ![Interesting code](images/kit-constructor.png)
 ![Interesting code](images/discount-class-bundle.png)
 ![Interesting code](images/display-order.png)
+![Ecalidraw UML diagram](images/tfc-excalidraw.png)

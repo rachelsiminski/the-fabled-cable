@@ -8,12 +8,10 @@ import java.util.List;
 public class Pattern extends Component {
     private String patternName;
     private String patternSize;
-    private BigDecimal price;
 
     public Pattern(String patternName, String patternSize) {
         this.patternName = patternName;
         this.patternSize = patternSize;
-        this.price = getPrice();
     }
 
     public String getPatternName() {
@@ -30,7 +28,7 @@ public class Pattern extends Component {
             case "small" -> new BigDecimal("2.00");
             case "medium" -> new BigDecimal("3.00");
             case "large" -> new BigDecimal("4.00");
-            default -> BigDecimal.ZERO; // Error message??
+            default -> BigDecimal.ZERO;
         };
     }
 
