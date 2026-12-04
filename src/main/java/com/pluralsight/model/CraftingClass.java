@@ -2,10 +2,10 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class CraftingClass extends Component {
+public class CraftingClass implements Component {
     public static final BigDecimal FULL_PRICE = new BigDecimal("50.00");
     public static final BigDecimal BUNDLE_PRICE = new BigDecimal("40.00");
-    private String craft;
+    private final String craft;
     private boolean bundled;
 
     public CraftingClass(String craft, boolean bundled) {

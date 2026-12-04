@@ -2,7 +2,7 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class ToolPouch extends Component {
+public class ToolPouch implements Component {
     private static final BigDecimal PRICE = new BigDecimal("7.00");
     private String craft;
 

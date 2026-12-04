@@ -2,7 +2,7 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class FiberWash extends Component {
+public class FiberWash implements Component {
     private static final BigDecimal SMALL_PRICE = new BigDecimal("5.00");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("8.00");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("11.00");

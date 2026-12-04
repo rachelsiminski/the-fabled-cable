@@ -1,8 +1,5 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.model.Kit;
-import com.pluralsight.model.Order;
-
 import java.util.List;
 
 public class View {

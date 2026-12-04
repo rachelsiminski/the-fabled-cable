@@ -2,11 +2,11 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class Accessory extends Component {
+public class Accessory implements Component {
     private static final BigDecimal SMALL_PRICE = new BigDecimal("1.00");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("3.00");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("5.00");
-    private String accessoryName;
+    private final String accessoryName;
     private String accessorySize;
 
     public Accessory(String accessoryName, String accessorySize) {

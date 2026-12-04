@@ -33,7 +33,6 @@ public class InputCollector {
         } else {
             return true;
         }
-        // TODO: Try/Catch?
     }
 
     public static boolean promptForYesNo(String prompt) {

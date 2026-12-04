@@ -1,12 +1,10 @@
 package com.pluralsight.data;
 
-import com.pluralsight.model.Kit;
+import com.pluralsight.model.Component;
 import com.pluralsight.model.Order;
 
 import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -29,10 +27,10 @@ public class ReceiptWriter {
 
     public static String formatReceipt(Order order) {
         String name = order.getCustomerName();
-        List<Object> items = order.getItems();
+        List<Component> items = order.getItems();
         String price = order.getTotalPrice().toPlainString();
         List<String> itemStrings = new ArrayList<>();
-        for (Object item : items) {
+        for (Component item : items) {
             itemStrings.add(item.toString());
         }
         return name + "\n" + formatStringListAsTable(itemStrings.stream().toList()) + "\n ~~ Order Total: $" + price;

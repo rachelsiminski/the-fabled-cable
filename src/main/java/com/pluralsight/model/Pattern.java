@@ -1,13 +1,10 @@
 package com.pluralsight.model;
 
-import com.pluralsight.ui.View;
-
 import java.math.BigDecimal;
-import java.util.List;
 
-public class Pattern extends Component {
-    private String patternName;
-    private String patternSize;
+public class Pattern implements Component {
+    private final String patternName;
+    private final String patternSize;
 
     public Pattern(String patternName, String patternSize) {
         this.patternName = patternName;

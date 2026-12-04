@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Kit {
+public class Kit implements Component {
     private static final BigDecimal SMALL_PRICE = new BigDecimal("10.00");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("20.00");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("35.00");
@@ -112,6 +112,7 @@ public class Kit {
         isCaked = Processor.processIsCaked();
     }
 
+    @Override
     public BigDecimal getPrice() {
         return calculateKitPrice();
     }

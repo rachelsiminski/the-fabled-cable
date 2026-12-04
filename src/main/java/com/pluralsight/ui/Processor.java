@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.data.ReceiptWriter;
+import com.pluralsight.model.Component;
 import com.pluralsight.model.Kit;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Pattern;
@@ -41,11 +42,11 @@ public class Processor {
         View.displayMessageToUser("~~ Craft ~~");
         while (true) {
             String craft = InputCollector.promptForString("""
-                
-                (1) Knit
-                (2) Crochet
-                
-                - """);
+                    
+                    (1) Knit
+                    (2) Crochet
+                    
+                    - """);
             switch (craft.toLowerCase()) {
                 case "1", "k", "knit" -> {
                     return "Knit";
@@ -63,10 +64,10 @@ public class Processor {
         View.displayStringListAsTable(SIZE_LIST);
         while (true) {
             String size = InputCollector.promptForString("""
-                
-                ~ Which kit size would you like? ~
-                
-                - """);
+                    
+                    ~ Which kit size would you like? ~
+                    
+                    - """);
             switch (size.toLowerCase()) {
                 case "1", "s", "small" -> {
                     return "Small";
@@ -87,10 +88,10 @@ public class Processor {
         View.displayStringListAsTable(formatPatternsList());
         while (true) {
             String pattern = InputCollector.promptForString("""
-                
-                ~ Which pattern would you like? ~
-                
-                - """);
+                    
+                    ~ Which pattern would you like? ~
+                    
+                    - """);
             switch (pattern.toLowerCase()) {
                 case "1", "hat" -> {
                     return PATTERN_LIST.get(0).getPatternName();
@@ -217,12 +218,24 @@ public class Processor {
                     
                     - """);
             switch (texture.toLowerCase()) {
-                case "1", "tweed" -> { return "Tweed"; }
-                case "2", "heather" -> { return "Heather"; }
-                case "3", "metallic strand", "metallic" -> { return "Metallic Strand"; }
-                case "4", "roving" -> { return "Roving"; }
-                case "5", "hand-spun", "hand spun", "handspun" -> { return "Hand-Spun"; }
-                case "6", "sequin" -> { return "Sequin"; }
+                case "1", "tweed" -> {
+                    return "Tweed";
+                }
+                case "2", "heather" -> {
+                    return "Heather";
+                }
+                case "3", "metallic strand", "metallic" -> {
+                    return "Metallic Strand";
+                }
+                case "4", "roving" -> {
+                    return "Roving";
+                }
+                case "5", "hand-spun", "hand spun", "handspun" -> {
+                    return "Hand-Spun";
+                }
+                case "6", "sequin" -> {
+                    return "Sequin";
+                }
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
@@ -234,17 +247,29 @@ public class Processor {
         View.displayMessageToUser("(N) None");
         while (true) {
             String input = InputCollector.promptForString("""
-                
-                ~ Which accessory would you like? ~
-                
-                - """);
+                    
+                    ~ Which accessory would you like? ~
+                    
+                    - """);
             switch (input.toLowerCase()) {
-                case "1", "knitting needles", "needles" -> { return "Knitting Needles"; }
-                case "2", "crochet hook", "hook" -> { return "Crochet Hook"; }
-                case "3", "stitch markers", "markers" -> { return "Stitch Markers"; }
-                case "4", "measuring tape" -> { return "Measuring Tape"; }
-                case "5", "needle caps", "caps" -> { return "Needle Caps"; }
-                case "6", "buttons" -> { return "Buttons"; }
+                case "1", "knitting needles", "needles" -> {
+                    return "Knitting Needles";
+                }
+                case "2", "crochet hook", "hook" -> {
+                    return "Crochet Hook";
+                }
+                case "3", "stitch markers", "markers" -> {
+                    return "Stitch Markers";
+                }
+                case "4", "measuring tape" -> {
+                    return "Measuring Tape";
+                }
+                case "5", "needle caps", "caps" -> {
+                    return "Needle Caps";
+                }
+                case "6", "buttons" -> {
+                    return "Buttons";
+                }
                 case "n", "none" -> {
                     View.displayMessageToUser("No accessories added.\n");
                     return null;
@@ -269,18 +294,22 @@ public class Processor {
 
     public static boolean processAddAnotherAccessory() {
         View.displayMessageToUser("""
-            ~~ Another Accessory ~~
-            (1) Yes
-            (2) No""");
+                ~~ Another Accessory ~~
+                (1) Yes
+                (2) No""");
         while (true) {
             String another = InputCollector.promptForString("""
-                
-                ~ Would you like to add another accessory? ~
-                
-                - """);
+                    
+                    ~ Would you like to add another accessory? ~
+                    
+                    - """);
             switch (another.toLowerCase()) {
-                case "1", "yes", "y" -> { return true; }
-                case "2", "no", "n" -> { return false; }
+                case "1", "yes", "y" -> {
+                    return true;
+                }
+                case "2", "no", "n" -> {
+                    return false;
+                }
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
@@ -330,14 +359,20 @@ public class Processor {
         View.displayStringListAsTable(FIBER_WASH_SIZE_LIST);
         while (true) {
             String size = InputCollector.promptForString("""
-                
-                ~ Which size would you like? ~
-                
-                - """);
+                    
+                    ~ Which size would you like? ~
+                    
+                    - """);
             switch (size.toLowerCase()) {
-                case "1", "s", "small" -> { return "Small"; }
-                case "2", "m", "medium" -> { return "Medium"; }
-                case "3", "l", "large" -> { return "Large"; }
+                case "1", "s", "small" -> {
+                    return "Small";
+                }
+                case "2", "m", "medium" -> {
+                    return "Medium";
+                }
+                case "3", "l", "large" -> {
+                    return "Large";
+                }
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
@@ -347,12 +382,12 @@ public class Processor {
         View.displayMessageToUser("~~ Tool Pouch ~~");
         while (true) {
             String craft = InputCollector.promptForString("""
-                
-                ~ Which tool pouch would you like to add ~
-                (1) Knit
-                (2) Crochet
-                
-                - """);
+                    
+                    ~ Which tool pouch would you like to add ~
+                    (1) Knit
+                    (2) Crochet
+                    
+                    - """);
             switch (craft.toLowerCase()) {
                 case "1", "k", "knit" -> {
                     return "Knit";
@@ -373,19 +408,27 @@ public class Processor {
         View.displayMessageToUser("~~ Complimentary Gifts ~~");
         while (true) {
             String freebie = InputCollector.promptForString("""
-                
-                ~ Would you like a free care card and sample fiber wash? ~
-                (1) Both
-                (2) Care instructions card
-                (3) Sample fiber wash
-                (4) Neither
-                
-                - """);
+                    
+                    ~ Would you like a free care card and sample fiber wash? ~
+                    (1) Both
+                    (2) Care instructions card
+                    (3) Sample fiber wash
+                    (4) Neither
+                    
+                    - """);
             switch (freebie.toLowerCase()) {
-                case "1", "both" -> { return "Both"; }
-                case "2", "care card", "card" -> { return "Care Card"; }
-                case "3", "fiber wash", "sample" -> { return "Fiber Wash"; }
-                case "4", "neither", "none" -> { return "Neither"; }
+                case "1", "both" -> {
+                    return "Both";
+                }
+                case "2", "care card", "card" -> {
+                    return "Care Card";
+                }
+                case "3", "fiber wash", "sample" -> {
+                    return "Fiber Wash";
+                }
+                case "4", "neither", "none" -> {
+                    return "Neither";
+                }
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
@@ -396,15 +439,19 @@ public class Processor {
         View.displayMessageToUser("Learn to " + craft.toLowerCase() + " with a beginner class for $" + price + "!\n");
         while (true) {
             String choice = InputCollector.promptForString("""
-                
-                ~ Would you like to add the class to your order? ~
-                (1) Yes
-                (2) No
-                
-                - """);
+                    
+                    ~ Would you like to add the class to your order? ~
+                    (1) Yes
+                    (2) No
+                    
+                    - """);
             switch (choice.toLowerCase()) {
-                case "1", "yes", "y" -> { return true; }
-                case "2", "no", "n" -> { return false; }
+                case "1", "yes", "y" -> {
+                    return true;
+                }
+                case "2", "no", "n" -> {
+                    return false;
+                }
                 default -> View.displayMessageToUser("Invalid selection, please enter a selection from the list.\n");
             }
         }
@@ -420,7 +467,7 @@ public class Processor {
             return false;
         }
         order.addFreebies();
-        List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
+        List<String> itemsStrings = order.getItems().stream().map(Component::toString).toList();
         View.displayMessageToUser("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
         View.displayMessageToUser("  Order for " + order.getCustomerName() + "\n");
         View.displayMessageToUser("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n");

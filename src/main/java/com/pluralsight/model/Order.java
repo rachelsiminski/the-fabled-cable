@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
-    private List<Object> items;
+    private List<Component> items;
     private Kit kit;
     private String customerName;
     private BigDecimal totalPrice;
@@ -19,11 +19,11 @@ public class Order {
         this.customerName = customerName;
     }
 
-    public List<Object> getItems() {
+    public List<Component> getItems() {
         return items;
     }
 
-    public void setItems(List<Object> items) {
+    public void setItems(List<Component> items) {
         this.items = items;
     }
 
@@ -51,9 +51,8 @@ public class Order {
 
     private boolean discountExistingClass() {
         boolean discounted = false;
-        for (Object item : items) {
-            if (item instanceof CraftingClass) {
-                CraftingClass craftingClass = (CraftingClass) item;
+        for (Component item : items) {
+            if (item instanceof CraftingClass craftingClass) {
                 if (!craftingClass.isBundled() && craftingClass.getCraft().equals(kit.getCraft())) {
                     craftingClass.setBundled(true);
                     discounted = true;
@@ -86,19 +85,10 @@ public class Order {
     }
 
     private BigDecimal calculatePrice() {
-        BigDecimal totalPrice = BigDecimal.ZERO;
-        for (Object item : items) {
-            if (item instanceof Component) {
-                totalPrice = totalPrice.add(((Component) item).getPrice());
-            }
-            if (item instanceof Kit) {
-                totalPrice = totalPrice.add(((Kit) item).getPrice());
-            }
-        }
-        return totalPrice;
+        return items.stream().map(Component::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    public void addItem(Object item) {
+    public void addItem(Component item) {
         items.add(item);
         View.displayMessageToUser("\n");
     }
