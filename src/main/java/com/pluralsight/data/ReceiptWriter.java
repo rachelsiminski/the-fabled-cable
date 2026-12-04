@@ -2,6 +2,7 @@ package com.pluralsight.data;
 
 import com.pluralsight.model.Component;
 import com.pluralsight.model.Order;
+import com.pluralsight.ui.View;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -21,7 +22,7 @@ public class ReceiptWriter {
         try (BufferedWriter bufferedWriter = Files.newBufferedWriter(file)) {
             bufferedWriter.write(LocalDateTime.now().format(formatter) + " " + formatReceipt(order) + "\n");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            View.displayMessageToUser("Error saving receipt file.");
         }
     }
 
