@@ -151,4 +151,14 @@ public class Order {
         InputCollector.pressEnterToContinue();
         return finished;
     }
+
+    @Override
+    public String toString() {
+        String summary = "~~ Your Order So Far ~~\n";
+        for (int i = 0; i < items.size(); i++) {
+            summary = summary + "(" + (i + 1) + ") " + items.get(i) + "\n";
+        }
+        summary = summary + String.format("\n%-10s $%.2f\n", "Total:", getTotalPrice());
+        return summary;
+    }
 }

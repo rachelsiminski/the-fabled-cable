@@ -40,7 +40,10 @@ public class UserInterface {
                     newOrder = null;
                     View.displayMessageToUser("Order cancelled, returning to Home screen...");
                 }
-                default -> View.displayMessageToUser("Please enter a number 1 through 4 to Build Order, or 0 to Cancel Order.");
+                default -> View.displayMessageToUser("Please enter a number 1 through 5 to Build Order, or 0 to Cancel Order.");
+            }
+            if (!choice.equals("0") && !newOrder.getItems().isEmpty()) {
+                View.displayMessageToUser("\n" + newOrder + "\n");
             }
             View.displayMessageToUser("\n");
         } while (!choice.equals("0"));

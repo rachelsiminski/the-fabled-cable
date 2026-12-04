@@ -22,8 +22,89 @@ This is a command line application for a yarn store called the Fabled Cable, whi
 10. Happy Crafting!
 
 ### Interesting Code
-
+```java
+public Kit() {
+        this.accessoryList = new ArrayList<>();
+        this.kitSize = Processor.processKitSize();
+        this.craft = Processor.processCraft();
+        for (String accessoryName : Processor.processAccessories()) {
+            accessoryList.add(new Accessory(accessoryName, calculateAccessorySize()));
+        }
+        this.pattern = Processor.processPattern();
+        this.fiber = Processor.processFiber();
+        this.color = Processor.processColor();
+        this.texture = Processor.processTexture();
+        this.isCaked = Processor.processIsCaked();
+    }
+```
+```java
+private boolean discountExistingClass() {
+        boolean discounted = false;
+        for (Object item : items) {
+            if (item instanceof CraftingClass) {
+                CraftingClass craftingClass = (CraftingClass) item;
+                if (!craftingClass.isBundled() && craftingClass.getCraft().equals(kit.getCraft())) {
+                    craftingClass.setBundled(true);
+                    discounted = true;
+                    break;
+                }
+            }
+        }
+        return discounted;
+    }
+```
+```java
+public static boolean processCheckout(Order order) {
+        if (order.getItems().isEmpty()) {
+            View.displayMessageToUser("\nYour order is empty! Add something before checking out.\n");
+            return false;
+        }
+        order.addFreebies();
+        List<String> itemsStrings = order.getItems().stream().map(Object::toString).toList();
+        View.displayMessageToUser("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+        View.displayMessageToUser("  Order for " + order.getCustomerName() + "\n");
+        View.displayMessageToUser("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n");
+        View.displayStringListAsTable(itemsStrings);
+        View.displayMessageToUser("");
+        View.displayMessageToUser(String.format("%n%s          $%.2f%n%n", "ORDER TOTAL", order.getTotalPrice()));
+        while (true) {
+            String confirmation = InputCollector.promptForString("""
+                    
+                    (1) Confirm Checkout
+                    (2) Cancel Order
+                    
+                    - """);
+            if (confirmation.equals("1")) {
+                ReceiptWriter.saveReceipt(order);
+                View.displayMessageToUser("""
+                        
+                        Order complete!
+                        Thank you for shopping with us today here at
+                        THE FABLED CABLE!
+                        """);
+                return true;
+            } else if (confirmation.equals("2")) {
+                View.displayMessageToUser("\nOrder cancelled.\n");
+                return true;
+            } else {
+                View.displayMessageToUser("Invalid selection, please enter 1 to confirm or 2 to cancel.\n");
+            }
+        }
+    }
+```
 
 
 ### Diagrams
 ![Screens map diagram](images/tfc-screens-map.png)
+![Output](images/tfc-output1.png)
+![Output](images/tfc-output2.png)
+![Output](images/tfc-output3.png)
+![Output](images/tfc-output4.png)
+![Output](images/tfc-output5.png)
+![Output](images/tfc-output6.png)
+![Output](images/tfc-output7.png)
+![Output](images/tfc-output8.png)
+![Output](images/tfc-output9.png)
+![Interesting code](images/kit-constructor.png)
+![Interesting code](images/discount-class-bundle.png)
+![Interesting code](images/display-order.png)
